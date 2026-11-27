@@ -854,17 +854,34 @@ body.classroom .lab-body { font-size: 16px; }
 body.classroom .topbar { padding-left: 30px; }
 body.classroom .controls .navbtn, body.classroom .chip-btn { height: 34px; }
 
+/* ================= Hướng dẫn công cụ ================= */
+.tool-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0 6px; }
+.step-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.step-list li { font-family: var(--serif); font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.step-list li::marker { color: var(--warm); font-weight: 700; }
+.case-grid { display: grid; gap: 18px; margin-top: 26px; }
+.case-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; box-shadow: var(--shadow-soft); }
+.case-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.case-top h3 { font-size: 20px; line-height: 1.3; }
+.case-num { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--warm-d); background: var(--warm-soft); border-radius: 8px; padding: 4px 9px; flex: none; }
+.case-card > p { font-family: var(--serif); font-size: 15px; line-height: 1.66; color: var(--ink-2); }
+.case-prompt { margin: 14px 0; padding: 14px 16px; background: var(--bg-2); border: 1px dashed var(--line-2); border-radius: 10px; font-family: var(--mono); font-size: 12.5px; line-height: 1.62; color: var(--ink); white-space: pre-wrap; }
+.case-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.case-links .mini { margin-left: auto; }
+@media (max-width: 860px) { .tool-duo { grid-template-columns: 1fr; } }
+
 /* ================= Print ================= */
 @media print {
   @page { size: A4; margin: 14mm 13mm; }
   body { background: #fff; }
   body::before { display: none; }
-  .sidebar, .topbar, .side-toggle, .skip-link, .foot, .toast, .ai-dialog, .chip, .lab-actions, .prompt-tools, .hero-actions, .cta-row, .live-foot, .mini, .side-progress { display: none !important; }
+  .sidebar, .topbar, .side-toggle, .skip-link, .foot, .toast, .ai-dialog, .chip, .lab-actions, .prompt-tools, .hero-actions, .cta-row, .live-foot, .mini, .side-progress, .case-links { display: none !important; }
   .app, .main { display: block; }
   .page { display: block !important; max-width: none; padding: 0 0 18mm; margin: 0; animation: none !important; opacity: 1 !important; transform: none !important; }
   .page:not(#page-home) .page-head { break-before: page; }
   .page[hidden] { display: block !important; }
-  .lab, .lesson, .panel, .cap-card, .q-card { break-inside: avoid; box-shadow: none; }
+  .lab, .lesson, .panel, .cap-card, .q-card, .case-card { break-inside: avoid; box-shadow: none; }
+  .case-prompt { font-size: 9.5pt; background: none; }
   .cap-grid, .beforeafter, .principle-grid { grid-template-columns: 1fr 1fr; }
   .cap-grid .cap-card:first-child { grid-column: auto; }
   .cap-card { padding: 14px 16px; }

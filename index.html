@@ -54,8 +54,9 @@
       <a class="nav-item" href="#/lab" data-route="lab"><span class="num">03</span><span class="t">Phòng thí nghiệm</span></a>
       <a class="nav-item" href="#/giao-an" data-route="giao-an"><span class="num">04</span><span class="t">Giáo án mẫu</span></a>
       <a class="nav-item" href="#/prompt" data-route="prompt"><span class="num">05</span><span class="t">Thư viện prompt</span></a>
-      <a class="nav-item" href="#/hoc-sinh" data-route="hoc-sinh"><span class="num">06</span><span class="t">Góc học sinh</span></a>
-      <a class="nav-item" href="#/dao-duc" data-route="dao-duc"><span class="num">07</span><span class="t">Đạo đức &amp; an toàn</span></a>
+      <a class="nav-item" href="#/huong-dan" data-route="huong-dan"><span class="num">06</span><span class="t">Hướng dẫn công cụ</span></a>
+      <a class="nav-item" href="#/hoc-sinh" data-route="hoc-sinh"><span class="num">07</span><span class="t">Góc học sinh</span></a>
+      <a class="nav-item" href="#/dao-duc" data-route="dao-duc"><span class="num">08</span><span class="t">Đạo đức &amp; an toàn</span></a>
     </nav>
 
     <div class="side-read">
@@ -718,10 +719,122 @@
         </div>
       </section>
 
-      <!-- ================= 06 · HỌC SINH ================= -->
+      <!-- ================= 06 · HƯỚNG DẪN CÔNG CỤ ================= -->
+      <section class="page" id="page-huong-dan" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>06 · Hướng dẫn công cụ</p>
+          <h1>Sáu case, sáu việc thật: <em>mở công cụ là làm được</em></h1>
+          <p class="lede">Mỗi case là một dạng việc quen thuộc của giáo viên Ngữ văn, được chia thành nhiệm vụ cụ thể cho Gemini web hoặc Qoder. Kèm mỗi case: bộ slide hướng dẫn từng thao tác và bài giảng rời rạc để tải về dùng ngay.</p>
+        </header>
+
+        <div class="tool-duo">
+          <div class="panel">
+            <div class="panel-head"><div><span class="panel-k">Khuyên dùng đầu tiên</span><h2>Gemini web</h2></div><span class="badge blue">miễn phí</span></div>
+            <ol class="step-list">
+              <li>Mở Chrome, gõ <b>gemini.google.com</b></li>
+              <li>Đăng nhập bằng tài khoản Google đang dùng</li>
+              <li>Dán prompt vào ô nhập, bấm Gửi, chờ khoảng 10 giây</li>
+              <li>Bấm copy dưới câu trả lời, dán vào Word để giữ lại</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><span class="panel-k">Khi cần làm việc với tệp</span><h2>Qoder</h2></div><span class="badge">trên máy</span></div>
+            <ol class="step-list">
+              <li>Mở ứng dụng Qoder trên máy tính</li>
+              <li>Mở một phiên chat mới</li>
+              <li>Dán prompt (kèm tệp nếu có) vào khung chat</li>
+              <li>Lưu kết quả ra tệp .docx ngay trong phiên</li>
+            </ol>
+          </div>
+        </div>
+        <p class="method">Mẹo cho thầy cô ít dùng máy: cứ dán nguyên văn, sai chính tả cũng được — công cụ hiểu tiếng Việt có dấu lẫn không dấu. Và luôn nhớ một câu: <b>AI nháp — thầy cô quyết.</b></p>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <div class="case-top"><span class="case-num">01</span><h3>Lập dàn ý tập làm văn</h3><span class="badge gold">Lớp 6–9</span></div>
+            <p>AI đưa 3 phương án dàn ý trong 2 phút; thầy cô chọn và sửa trước khi đưa học sinh — hết cảnh cả lớp chép chung một dàn ý.</p>
+            <pre class="case-prompt">Với đề bài sau, đưa ra 3 phương án dàn ý khác nhau (ví dụ: theo thời gian, theo luận điểm, theo không gian). Mỗi phương án: mở bài (1 câu), 3–4 ý thân bài, kết bài (1 câu). Ghi rõ ưu/nhược của từng phương án cho học sinh lớp {{LỚP}}. Không viết thành bài hoàn chỉnh.
+Đề: {{ĐỀ BÀI}}</pre>
+            <div class="case-links">
+              <a class="btn primary" href="tai-lieu/slide-01-dan-y.pptx" download>Tải slide PPTX</a>
+              <a class="btn" href="tai-lieu/bai-giang-01-dan-y.docx" download>Tải bài giảng DOCX</a>
+              <a class="mini" href="#/lab/outline">Thử trong lab Xưởng dàn ý →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-top"><span class="case-num">02</span><h3>Chấm nháp &amp; viết lời phê</h3><span class="badge gold">Lớp 6–9</span></div>
+            <p>AI đọc nháp và nháp lời phê theo rubric 4 tiêu chí; thầy cô duyệt giọng rồi mới đưa học sinh — lời phê gọi tên việc sửa được ngay.</p>
+            <pre class="case-prompt">Bạn là giáo viên Ngữ văn. Hãy nhận xét bài viết dưới đây theo 4 tiêu chí: nội dung, cấu trúc, diễn đạt, sáng tạo. Với mỗi tiêu chí: (1) mức đạt (Tốt/Khá/Đạt/Cần cố gắng), (2) 1 dẫn chứng nguyên văn từ bài, (3) 1 việc cụ thể để cải thiện. Không viết lại bài. Không cho điểm số. Giọng nhận xét tôn trọng, hướng tới hành động.
+---
+{{DÁN BÀI VIẾT}}</pre>
+            <div class="case-links">
+              <a class="btn primary" href="tai-lieu/slide-02-cham-nhap.pptx" download>Tải slide PPTX</a>
+              <a class="btn" href="tai-lieu/bai-giang-02-cham-nhap.docx" download>Tải bài giảng DOCX</a>
+              <a class="mini" href="#/lab/score">Thử trong lab Chấm nháp →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-top"><span class="case-num">03</span><h3>Bộ câu hỏi đọc hiểu kèm căn cứ</h3><span class="badge gold">Lớp 6–9</span></div>
+            <p>AI sinh 9 câu hỏi ba mức kèm căn cứ câu/đoạn; thầy cô mở văn bản gốc soát từng căn cứ — câu hỏi không còn trượt ra ngoài bài.</p>
+            <pre class="case-prompt">Bạn là giáo viên Ngữ văn THCS giàu kinh nghiệm. Với văn bản sau (lớp {{LỚP}}):
+---
+{{DÁN VĂN BẢN}}
+---
+Hãy tạo 9 câu hỏi đọc hiểu chia đều 3 mức: nhận biết, thông hiểu, vận dụng. Với mỗi câu: (1) nêu câu hỏi, (2) đáp án ngắn, (3) chỉ rõ căn cứ là câu/đoạn nào trong văn bản. Không thêm câu hỏi nào ngoài văn bản. Nếu thiếu thông tin, hãy nói rõ thay vì suy đoán.</pre>
+            <div class="case-links">
+              <a class="btn primary" href="tai-lieu/slide-03-doc-hieu.pptx" download>Tải slide PPTX</a>
+              <a class="btn" href="tai-lieu/bai-giang-03-doc-hieu.docx" download>Tải bài giảng DOCX</a>
+              <a class="mini" href="#/lab/rag">Thử trong lab Hỏi đáp →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-top"><span class="case-num">04</span><h3>Phân hoá một đề thành ba mức</h3><span class="badge gold">Lớp 6–9</span></div>
+            <p>AI tạo bảng ba nhịp nâng đỡ – chuẩn – thử thách cùng một chuẩn đầu ra; in ba phiếu cho ba nhóm trong cùng một tiết.</p>
+            <pre class="case-prompt">Từ văn bản/đề bài sau, tạo 3 nhóm nhiệm vụ cho lớp {{LỚP}}: (A) nâng đỡ — chú thích từ khó, chia nhỏ câu hỏi, có ví dụ mẫu; (B) chuẩn — câu hỏi theo 3 mức độ; (C) thử thách — câu hỏi mở, so sánh, phản biện. Cả 3 nhóm cùng hướng tới chuẩn: {{CHUẨN ĐẦU RA}}. Trình bày dạng bảng.
+---
+{{DÁN VĂN BẢN / ĐỀ}}</pre>
+            <div class="case-links">
+              <a class="btn primary" href="tai-lieu/slide-04-phan-hoa.pptx" download>Tải slide PPTX</a>
+              <a class="btn" href="tai-lieu/bai-giang-04-phan-hoa.docx" download>Tải bài giảng DOCX</a>
+              <a class="mini" href="#/lab/tier">Thử trong lab Ba nhịp →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-top"><span class="case-num">05</span><h3>Luyện đọc diễn cảm thơ</h3><span class="badge gold">Lớp 6–7</span></div>
+            <p>AI tạo bản ngắt nhịp – nhấn giọng cho bài thơ; trang demo đọc mẫu và chấm phần trăm khớp từng từ khi học sinh đọc lại.</p>
+            <pre class="case-prompt">Với bài thơ {{TÊN BÀI}} của {{TÁC GIẢ}} (lớp {{LỚP}}), hãy: (1) chép lại nguyên văn từng dòng; (2) đánh dấu chỗ ngắt nhịp bằng gạch chéo (/) và từ cần nhấn giọng bằng CHỮ IN HOA; (3) gợi ý giọng đọc cho từng khổ (chậm – nhanh, trầm – sáng); (4) chỉ ra 2 từ cần đọc rõ nhất và lí do. Không diễn xuôi bài thơ, không thêm lời bình dài.</pre>
+            <div class="case-links">
+              <a class="btn primary" href="tai-lieu/slide-05-doc-dien-cam.pptx" download>Tải slide PPTX</a>
+              <a class="btn" href="tai-lieu/bai-giang-05-doc-dien-cam.docx" download>Tải bài giảng DOCX</a>
+              <a class="mini" href="#/lab/read">Thử trong lab Nghe – đọc →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-top"><span class="case-num">06</span><h3>Nhận diện &amp; phòng ngừa văn do AI viết</h3><span class="badge gold">Lớp 6–9</span></div>
+            <p>Công cụ chỉ ra vài chỉ báo để mở đầu cuộc trò chuyện với học sinh — không để kết tội; kèm phiếu A5 “dùng AI minh bạch”.</p>
+            <pre class="case-prompt">Soạn một phiếu ngắn (1 trang A5) cho học sinh lớp {{LỚP}} về việc dùng AI trong bài viết: 3 việc được làm (gợi ý ý tưởng, kiểm tra chính tả, hỏi nghĩa từ), 3 việc không được làm (chép nguyên văn, nhờ viết hộ, bịa dẫn chứng), và mẫu câu ghi nguồn khi có dùng AI. Giọng gần gũi, không răn đe.</pre>
+            <div class="case-links">
+              <a class="btn primary" href="tai-lieu/slide-06-van-ai.pptx" download>Tải slide PPTX</a>
+              <a class="btn" href="tai-lieu/bai-giang-06-van-ai.docx" download>Tải bài giảng DOCX</a>
+              <a class="mini" href="#/lab/trace">Thử trong lab Soi dấu vết →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice">
+          <b>Cách dùng bộ tài liệu:</b> mỗi case tự đủ một tiết tập huấn hoặc một tiết dạy mẫu. Slide để chiếu trên lớp, bài giảng DOCX để in và chỉnh theo lớp mình. Mọi prompt ở đây đều có bản chép sẵn trong mục Thư viện prompt.
+        </div>
+      </section>
+
+      <!-- ================= 07 · HỌC SINH ================= -->
       <section class="page" id="page-hoc-sinh" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="rule"></span>06 · Góc học sinh</p>
+          <p class="eyebrow"><span class="rule"></span>07 · Góc học sinh</p>
           <h1>Phía học sinh: <em>hỏi, nghĩ, rồi viết</em></h1>
           <p class="lede">Đây là những gì học sinh sẽ nhìn thấy. Không có nút “viết hộ”. Có một gia sư biết hỏi ngược, một bộ thẻ Hán Việt, và một lời mời đọc to.</p>
         </header>
@@ -790,7 +903,7 @@
       <!-- ================= 07 · ĐẠO ĐỨC ================= -->
       <section class="page" id="page-dao-duc" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="rule"></span>07 · Đạo đức &amp; an toàn</p>
+          <p class="eyebrow"><span class="rule"></span>08 · Đạo đức &amp; an toàn</p>
           <h1>Năm nguyên tắc để AI không làm hỏng <em>việc học Văn</em></h1>
           <p class="lede">Không cần biết AI hoạt động thế nào để dạy tốt với nó. Chỉ cần giữ năm nguyên tắc và một thói quen: kiểm chứng trước khi tin.</p>
         </header>
