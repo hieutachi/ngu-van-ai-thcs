@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngữ văn số · THCS — Bản demo cho giảng viên Ngữ văn</title>
+<meta name="description" content="Bản demo dạy Ngữ văn THCS với AI: xưởng dàn ý, chấm nháp theo rubric, ba nhịp phân hoá, nghe – đọc lại, hỏi đáp trên văn bản, soi dấu vết AI. Chạy hoàn toàn trên trình duyệt.">
+<meta name="theme-color" content="#f5f0e6">
+<meta property="og:title" content="Ngữ văn số · THCS">
+<meta property="og:description" content="Sáu phòng thí nghiệm AI cho giáo viên Ngữ văn THCS — dạy Văn trong thời của AI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6b5a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f5f0e6' font-family='Georgia,serif'%3E文%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua menu, vào nội dung</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M8 7h8M8 10.5h5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L8 21H3v-5L14.5 4.5Z"/><path d="m12.5 6.5 5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/><path d="M20 6v13H4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2H4M20 7h-4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2h-1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar" aria-label="Mục lục">
+    <div class="side-head">
+      <a class="brand" href="#/home">
+        <span class="mark" aria-hidden="true">文</span>
+        <span class="brand-text">
+          <span class="wordmark">Ngữ văn <b>số</b></span>
+          <span class="brand-sub">THCS · Bản demo tập huấn</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="side-progress" aria-hidden="true"><span id="sideProgressBar"></span></div>
+
+    <nav class="side-nav" id="sideNav">
+      <a class="nav-item" href="#/home" data-route="home"><span class="num">01</span><span class="t">Mở đầu</span></a>
+      <a class="nav-item" href="#/suc-manh" data-route="suc-manh"><span class="num">02</span><span class="t">Sức mạnh của AI</span></a>
+      <a class="nav-item" href="#/lab" data-route="lab"><span class="num">03</span><span class="t">Phòng thí nghiệm</span></a>
+      <a class="nav-item" href="#/giao-an" data-route="giao-an"><span class="num">04</span><span class="t">Giáo án mẫu</span></a>
+      <a class="nav-item" href="#/prompt" data-route="prompt"><span class="num">05</span><span class="t">Thư viện prompt</span></a>
+      <a class="nav-item" href="#/hoc-sinh" data-route="hoc-sinh"><span class="num">06</span><span class="t">Góc học sinh</span></a>
+      <a class="nav-item" href="#/dao-duc" data-route="dao-duc"><span class="num">07</span><span class="t">Đạo đức &amp; an toàn</span></a>
+    </nav>
+
+    <div class="side-read">
+      <span class="k">Tiến độ xem</span>
+      <span class="v" id="readCount">0/7 mục</span>
+    </div>
+
+    <div class="side-tools">
+      <button type="button" class="tool" id="classroomToggle"><span>Chế độ lớp học</span><kbd>C</kbd></button>
+      <button type="button" class="tool" id="printBtn"><span>In / Xuất PDF</span><span aria-hidden="true">⌘P</span></button>
+      <button type="button" class="tool" id="aiSettingsBtn"><span>Kết nối AI thật</span><span class="dot" id="aiDot" aria-hidden="true"></span></button>
+    </div>
+    <div class="side-foot">Chạy cục bộ · không thu thập dữ liệu</div>
+  </aside>
+
+  <div class="sb-overlay" id="sbOverlay" hidden></div>
+
+  <div class="main">
+    <!-- ================= TOPBAR ================= -->
+    <header class="topbar">
+      <button type="button" class="side-toggle" id="sideToggle" aria-label="Mở mục lục" aria-expanded="false">☰</button>
+      <div class="crumb"><span class="crumb-root">Ngữ văn số</span><span class="sep">/</span><b id="crumbTitle">Mở đầu</b></div>
+      <div class="controls">
+        <button type="button" class="navbtn" id="prevBtn" aria-label="Mục trước">←</button>
+        <span class="page-count" id="pageCount">1 / 7</span>
+        <button type="button" class="navbtn" id="nextBtn" aria-label="Mục sau">→</button>
+        <button type="button" class="navbtn chip-btn" id="aiChip" title="Kết nối AI thật">AI thật: tắt</button>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ================= 01 · HOME ================= -->
+      <section class="page" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="rule"></span>Bản demo tập huấn · Ngữ văn THCS · Nghệ An 2026</p>
+            <h1>Dạy Văn trong thời của <em>AI</em>.</h1>
+            <p class="lead">AI đọc nhanh, dựng khung, chấm nháp và kiên nhẫn với từng em. Thầy cô giữ phần khó nhất: cảm xúc, giọng văn, và quyền được lớn lên của học sinh. Đây là sáu phòng thí nghiệm để thấy rõ ranh giới ấy.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#/lab">Mở phòng thí nghiệm <svg class="ico"><use href="#i-arrow"/></svg></a>
+              <a class="btn ghost" href="#/giao-an">Xem giáo án 45 phút</a>
+              <a class="text-link" href="#/lab/score">Thử chấm một bài →</a>
+            </div>
+            <ul class="hero-stats" aria-label="Thống kê">
+              <li><b data-count="6">6</b><span>phòng lab</span></li>
+              <li><b data-count="18">18</b><span>prompt dạy học</span></li>
+              <li><b data-count="3">3</b><span>giáo án mẫu</span></li>
+              <li><b data-count="4">4</b><span>khối lớp 6–9</span></li>
+            </ul>
+          </div>
+          <div class="live" aria-label="Ví dụ AI trong giờ Văn">
+            <div class="live-stack" aria-hidden="true"></div>
+            <article class="live-card" id="heroLive">
+              <div class="live-tag" id="heroTag">Chấm bài · Lớp 8</div>
+              <p class="live-label" id="heroLabel">Từ bài viết đến gợi ý sửa</p>
+              <div class="live-lines" id="heroLines">
+                <div class="live-line"><span class="k">Học sinh viết</span><span class="v">“Trong cuộc sống, lòng dũng cảm đóng vai trò vô cùng quan trọng…”</span></div>
+                <div class="live-line ai"><span class="k">AI nhận xét</span><span class="v">Có 4 câu mở đầu bằng cụm văn mẫu. Thử thay bằng một chi tiết em từng chứng kiến.</span></div>
+              </div>
+              <div class="live-foot">
+                <div class="dots" id="heroDots"></div>
+                <button type="button" class="mini" id="heroToggle" aria-label="Tạm dừng tự chuyển">Tạm dừng</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Ba câu hỏi trước khi bắt đầu</p>
+            <h2>AI không thay thầy cô. Nó đổi <em>việc</em> thầy cô làm.</h2>
+          </div>
+          <div class="q-grid">
+            <article class="q-card">
+              <span class="q-mark">?</span>
+              <h3>AI có thay được giáo viên dạy Văn?</h3>
+              <p>Không. AI không ngồi cùng em trong một buổi chiều mưa, không biết vì sao em viết câu “Em sợ” mà không viết thêm gì. Nhưng một giáo viên biết dùng AI sẽ có thêm thời gian cho chính những điều ấy.</p>
+            </article>
+            <article class="q-card">
+              <span class="q-mark">?</span>
+              <h3>Học sinh dùng AI có mất khả năng viết?</h3>
+              <p>Có — nếu AI viết hộ. Không — nếu AI hỏi ngược để em tự viết. Khác biệt không nằm ở công cụ, mà ở cách ta đặt câu hỏi và cách ta kiểm tra quá trình.</p>
+            </article>
+            <article class="q-card">
+              <span class="q-mark">?</span>
+              <h3>Bắt đầu từ đâu cho nhẹ nhàng?</h3>
+              <p>Từ một việc nhỏ: chấm nháp một bài, dựng dàn ý cho một đề, hoặc nghe lại một bài đọc. Làm đúng một việc trong tuần này còn hơn một kế hoạch lớn không ai làm.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Sáu năng lực, sáu phòng lab</p>
+            <h2>Những việc AI làm tốt — và cách kiểm soát chúng</h2>
+            <p class="sec-sub">Mỗi phòng lab dưới đây chạy ngay trên máy bạn, không cần đăng nhập. Kết quả là gợi ý, không phải phán quyết.</p>
+          </div>
+          <div class="cap-grid">
+            <a class="cap-card" href="#/lab/rag">
+              <span class="cap-ico"><svg class="ico"><use href="#i-book"/></svg></span>
+              <span class="cap-k">Đọc hiểu</span>
+              <h3>Hỏi đáp trên văn bản, có trích nguồn</h3>
+              <p>Dán đoạn văn, đặt câu hỏi. AI chỉ trả lời từ câu có trong văn bản và chỉ rõ nguồn — cách chống bịa đơn giản nhất.</p>
+              <span class="cap-go">Vào lab 05 <svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a class="cap-card" href="#/lab/outline">
+              <span class="cap-ico"><svg class="ico"><use href="#i-pen"/></svg></span>
+              <span class="cap-k">Dạy viết</span>
+              <h3>Dàn ý ba phần trong 30 giây</h3>
+              <p>Chọn đề, nhận khung mở – thân – kết và câu hỏi để học sinh tự viết phần “thịt” của bài.</p>
+              <span class="cap-go">Vào lab 01 <svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a class="cap-card" href="#/lab/score">
+              <span class="cap-ico"><svg class="ico"><use href="#i-check"/></svg></span>
+              <span class="cap-k">Đánh giá</span>
+              <h3>Chấm nháp theo rubric, có dẫn chứng</h3>
+              <p>Bốn tiêu chí, ba việc cần sửa, một nhận xét mẫu. Giáo viên là người quyết định điểm cuối cùng.</p>
+              <span class="cap-go">Vào lab 02 <svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a class="cap-card" href="#/lab/tier">
+              <span class="cap-ico"><svg class="ico"><use href="#i-layers"/></svg></span>
+              <span class="cap-k">Phân hoá</span>
+              <h3>Một văn bản, ba nhịp học</h3>
+              <p>Nâng đỡ – chuẩn – thử thách trên cùng một chuẩn đầu ra, để không em nào bị bỏ lại phía sau.</p>
+              <span class="cap-go">Vào lab 04 <svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a class="cap-card" href="#/lab/read">
+              <span class="cap-ico"><svg class="ico"><use href="#i-mic"/></svg></span>
+              <span class="cap-k">Nói – nghe</span>
+              <h3>Nghe mẫu, đọc lại, tự sửa</h3>
+              <p>Trình duyệt đọc bài thơ, micro nghe học sinh đọc và chỉ ra từ chưa khớp. Không cần cài gì.</p>
+              <span class="cap-go">Vào lab 03 <svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a class="cap-card" href="#/lab/trace">
+              <span class="cap-ico"><svg class="ico"><use href="#i-eye"/></svg></span>
+              <span class="cap-k">AI literacy</span>
+              <h3>Soi dấu vết văn do AI viết</h3>
+              <p>Nhịp câu quá đều, cụm văn mẫu, ý lặp — những dấu hiệu để mở một cuộc trò chuyện, không phải để buộc tội.</p>
+              <span class="cap-go">Vào lab 06 <svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Trung thực về giới hạn</p>
+            <h2>Mạnh ở đâu, yếu ở đâu</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead><tr><th scope="col">Việc</th><th scope="col" class="good">AI làm tốt</th><th scope="col" class="bad">AI dễ sai</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tốc độ &amp; biến thể</th><td>Sinh 5 cách mở bài, 3 mức đề trong vài giây.</td><td>Viết “trơn” quá, thiếu trải nghiệm thật và chi tiết bất ngờ.</td></tr>
+                <tr><th scope="row">Kiến thức văn học</th><td>Tóm tắt, so sánh nhân vật, gợi ý câu hỏi.</td><td>Bịa câu thơ, sai năm sinh, gán nhầm tác giả. Luôn đối chiếu SGK.</td></tr>
+                <tr><th scope="row">Chấm &amp; phản hồi</th><td>Nhất quán theo tiêu chí, không mệt, phản hồi tức thì.</td><td>Không cảm được giọng văn, dễ ưu tiên bài “giống văn mẫu”.</td></tr>
+                <tr><th scope="row">Cá nhân hoá</th><td>Soạn 3 nhịp học cho một lớp đông.</td><td>Không biết hoàn cảnh, sức khoẻ, nỗi sợ của từng em.</td></tr>
+                <tr><th scope="row">Ngôn ngữ</th><td>Chuẩn hoá chính tả, giải nghĩa từ Hán Việt, dịch tham khảo.</td><td>Mất sắc thái địa phương, tiếng lóng, nhịp thơ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="principle"><b>Nguyên tắc:</b> AI lo phần khung và nháp. Thầy cô lo phần biên tập và quan hệ. Học sinh lo phần tác giả và trải nghiệm.</p>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Buổi dạy mẫu</p>
+            <h2>45 phút để thấy AI làm việc</h2>
+          </div>
+          <ol class="runline">
+            <li><span class="t">0–5′</span><div><b>Chạm vào AI</b><p>Chiếu một đoạn văn học sinh, hỏi cả lớp: “AI sẽ thấy gì?”. Chưa bật máy.</p></div></li>
+            <li><span class="t">5–15′</span><div><b>Chấm nháp</b><p>Chạy lab 02 với bài yếu. Cả lớp sửa lại 3 việc AI gợi ý.</p></div></li>
+            <li><span class="t">15–25′</span><div><b>Dàn ý &amp; phân hoá</b><p>Lab 01 cho đề thật của lớp; lab 04 chia ba nhịp cho cùng văn bản.</p></div></li>
+            <li><span class="t">25–35′</span><div><b>Nói – nghe</b><p>Lab 03: nghe mẫu, một em đọc lại, cả lớp nghe phần trăm khớp và nhận xét.</p></div></li>
+            <li><span class="t">35–45′</span><div><b>Minh bạch &amp; cam kết</b><p>Lab 06 soi một bài, rồi cùng kí “ba điều không làm” với AI.</p></div></li>
+          </ol>
+          <div class="cta-row">
+            <a class="btn primary" href="#/giao-an">Xem giáo án chi tiết <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn ghost" href="#/dao-duc">Phiếu đạo đức AI</a>
+          </div>
+        </section>
+
+        <section class="block block-note">
+          <p class="eyebrow"><span class="rule"></span>Nguồn cảm hứng</p>
+          <p>Bản demo này học cách tổ chức nội dung từ hai kho tài liệu mở: <a href="https://ktzung.github.io/NhipCau/" target="_blank" rel="noopener">Nhịp Câu</a> — cách biến một kỹ năng thành từng nhịp học nhỏ, và <a href="https://ktzung.github.io/ai-for-math/#/1" target="_blank" rel="noopener">AI for Math</a> — cách đưa AI vào một môn học cụ thể mà không làm mất đi phần “người”. Toàn bộ nội dung ở đây là bản demo độc lập.</p>
+        </section>
+      </section>
+
+      <!-- ================= 02 · SỨC MẠNH ================= -->
+      <section class="page" id="page-suc-manh" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>02 · Sức mạnh của AI</p>
+          <h1>Sáu việc AI làm tốt hơn ta <em>một cách hợp lí</em></h1>
+          <p class="lede">Không phải vì AI “giỏi Văn”, mà vì nó không biết mệt, không quên, và có thể tạo ra nhiều phương án cùng lúc. Hiểu đúng chỗ mạnh giúp ta giao đúng việc.</p>
+        </header>
+
+        <article class="cap-block">
+          <div class="cap-block-head"><span class="cap-no">01</span><div><span class="cap-kicker">Đọc hiểu</span><h2>Đọc nhanh, bóc đúng bố cục</h2></div></div>
+          <p>Một văn bản 1.500 chữ: AI có thể chỉ ra bố cục, luận điểm, từ khoá và những chỗ mơ hồ trong vài giây. Việc này không thay giáo viên đọc, nhưng giúp giáo viên chuẩn bị nhanh hơn và phát hiện chỗ học sinh dễ hiểu lầm.</p>
+          <div class="beforeafter">
+            <div class="ba-col before"><span class="ba-k">Trước</span><p>Đọc 3 văn bản, ghi chú tay 2 tiếng, vẫn bỏ sót một chi tiết liên kết giữa đoạn 2 và đoạn 4.</p></div>
+            <div class="ba-col after"><span class="ba-k">Sau</span><p>AI tóm tắt + đánh dấu 4 chỗ cần chú ý. Giáo viên kiểm lại SGK, chọn 2 chỗ để dạy sâu. Thời gian còn lại dành cho câu hỏi của học sinh.</p></div>
+          </div>
+          <p class="warn-line"><b>Giới hạn:</b> AI có thể tóm tắt sai sắc thái, bỏ mất giọng điệu trào phúng. Luôn đọc lại nguyên văn những chỗ quan trọng.</p>
+          <a class="inline-cta" href="#/lab/rag">Thử lab 05: hỏi đáp trên văn bản <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="cap-block">
+          <div class="cap-block-head"><span class="cap-no">02</span><div><span class="cap-kicker">Ra đề</span><h2>Sinh câu hỏi theo đúng ý đồ sư phạm</h2></div></div>
+          <p>Muốn 3 câu nhận biết, 3 câu thông hiểu, 3 câu vận dụng? AI làm trong một lượt. Quan trọng là ta yêu cầu nó ghi căn cứ, để không có câu hỏi nào “trên trời”.</p>
+          <div class="triple">
+            <div><b>Nhận biết</b><p>“Bài thơ có mấy câu, thể thơ gì?” — kiểm tra trí nhớ, dễ chấm.</p></div>
+            <div><b>Thông hiểu</b><p>“Vì sao tác giả dùng ‘thân em’?” — đòi hỏi nối hình ảnh với ý nghĩa.</p></div>
+            <div><b>Vận dụng</b><p>“Tìm một câu ca dao cùng mô-típ và so sánh.” — học sinh phải mang vốn sống vào.</p></div>
+          </div>
+          <p class="warn-line"><b>Giới hạn:</b> Câu hỏi AI sinh ra thường “an toàn” và dễ đoán. Hãy tự thêm một câu hỏi mở gắn với lớp bạn.</p>
+          <a class="inline-cta" href="#/prompt">Mở thư viện prompt <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="cap-block">
+          <div class="cap-block-head"><span class="cap-no">03</span><div><span class="cap-kicker">Dạy viết</span><h2>Người bạn đồng viết, không phải người viết hộ</h2></div></div>
+          <p>AI có thể dựng 3 phương án dàn ý, gợi ý 5 cách mở bài, hoặc đóng vai “người đọc khó tính” để đặt câu hỏi. Nếu đặt đúng câu lệnh, nó sẽ hỏi ngược thay vì viết thay.</p>
+          <div class="quote-pair">
+            <div class="quote bad"><span class="q-k">Câu lệnh dễ dẫn đến viết hộ</span>“Viết cho tôi bài văn kể về một trải nghiệm.”</div>
+            <div class="quote good"><span class="q-k">Câu lệnh giữ quyền tác giả</span>“Đóng vai gia sư, hỏi tôi 5 câu để tôi tự tìm ý. Không viết bài hộ. Mỗi lần chỉ hỏi một câu.”</div>
+          </div>
+          <a class="inline-cta" href="#/lab/outline">Thử lab 01: xưởng dàn ý <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="cap-block">
+          <div class="cap-block-head"><span class="cap-no">04</span><div><span class="cap-kicker">Đánh giá</span><h2>Phản hồi nhất quán, không biết mệt</h2></div></div>
+          <p>Với một rubric rõ, AI đọc 40 bài và chỉ ra cùng một loại lỗi theo cùng một cách. Điều này giúp giáo viên phát hiện lỗi hệ thống của cả lớp — thứ mà chấm từng bài rất khó thấy.</p>
+          <div class="mini-stats">
+            <div><b>4</b><span>tiêu chí</span></div>
+            <div><b>3</b><span>việc cần sửa</span></div>
+            <div><b>1</b><span>nhận xét mẫu</span></div>
+            <div><b>0</b><span>điểm tự động</span></div>
+          </div>
+          <p class="warn-line"><b>Giới hạn:</b> Điểm số vẫn thuộc về giáo viên. AI không biết em đã thức đêm sửa bài, không thấy em tiến bộ so với tháng trước.</p>
+          <a class="inline-cta" href="#/lab/score">Thử lab 02: chấm nháp <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="cap-block">
+          <div class="cap-block-head"><span class="cap-no">05</span><div><span class="cap-kicker">Phân hoá</span><h2>Ba nhịp cho một lớp 45 em</h2></div></div>
+          <p>Cùng một văn bản, AI soạn ba mức nhiệm vụ: có chú thích và câu hỏi nhỏ cho em cần nâng đỡ; câu hỏi theo ba mức cho phần lớn lớp; câu hỏi mở cho em khá. Chuẩn đầu ra không đổi.</p>
+          <div class="three-bars">
+            <div><span class="bar-k">Nâng đỡ</span><span class="bar"><i style="width:38%"></i></span><small>hiểu nghĩa trước, rồi mới phân tích</small></div>
+            <div><span class="bar-k">Chuẩn</span><span class="bar"><i style="width:68%"></i></span><small>3 mức câu hỏi, dẫn chứng từ văn bản</small></div>
+            <div><span class="bar-k">Thử thách</span><span class="bar"><i style="width:92%"></i></span><small>so sánh, phản biện, sáng tạo</small></div>
+          </div>
+          <a class="inline-cta" href="#/lab/tier">Thử lab 04: ba nhịp <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="cap-block">
+          <div class="cap-block-head"><span class="cap-no">06</span><div><span class="cap-kicker">Nói – nghe</span><h2>Cho học sinh nghe lại chính mình</h2></div></div>
+          <p>Trình duyệt có thể đọc to bài thơ, nghe học sinh đọc lại và so khớp từng từ. Việc nghe lại giọng mình giúp học sinh tự phát hiện lỗi ngắt nhịp — điều rất khó dạy bằng lời.</p>
+          <div class="sound-demo" aria-hidden="true">
+            <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sound-meta">91% khớp · nhịp chậm ở câu 3</span>
+          </div>
+          <p class="warn-line"><b>Giới hạn:</b> Micro và giọng đọc phụ thuộc trình duyệt, thiết bị và tiếng ồn lớp học. Luôn có phương án đọc mẫu trực tiếp.</p>
+          <a class="inline-cta" href="#/lab/read">Thử lab 03: nghe &amp; đọc lại <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Bài học quan trọng nhất</p>
+            <h2>Một câu thơ không tồn tại</h2>
+          </div>
+          <div class="hallucination">
+            <p class="fake-quote">“Sông Lam nước chảy đôi dòng, <br>Bên bồi bên lở, lòng son đợi chờ…” <span>— ca dao Nghệ An</span></p>
+            <div class="h-check">
+              <p><b>AI khẳng định:</b> đây là ca dao cổ về sông Lam.</p>
+              <p><b>Kiểm chứng:</b> tra 2 tuyển tập ca dao địa phương và hỏi lại AI lần hai — nhận được một câu khác. Câu trên là do AI ghép.</p>
+              <p class="h-lesson">Bài học: yêu cầu AI nêu nguồn, rồi kiểm tra nguồn. Không kiểm tra được thì không dùng.</p>
+            </div>
+          </div>
+          <div class="three-layer">
+            <div><span class="tl-k">AI</span><b>Khung &amp; nháp</b><p>Sinh phương án, tóm tắt, gợi ý, tạo bài tập.</p></div>
+            <div><span class="tl-k">Giáo viên</span><b>Biên tập &amp; quan hệ</b><p>Chọn lọc, sửa, kiểm chứng, biết em nào cần gì.</p></div>
+            <div><span class="tl-k">Học sinh</span><b>Tác giả &amp; trải nghiệm</b><p>Viết, kể, đọc, phản biện — phần không thể thuê.</p></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 03 · LAB ================= -->
+      <section class="page" id="page-lab" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>03 · Phòng thí nghiệm</p>
+          <h1>Sáu phòng lab, chạy ngay tại đây</h1>
+          <p class="lede">Mọi thứ chạy trên trình duyệt của bạn. Không cần tài khoản. Kết quả là <b>mô phỏng có chủ đích</b> hoặc <b>thuật toán cục bộ</b> — được ghi rõ ở từng phòng, để không ai nhầm đây là một mô hình ngôn ngữ lớn.</p>
+          <div class="lab-index">
+            <a href="#/lab/outline">01 Dàn ý</a><a href="#/lab/score">02 Chấm nháp</a><a href="#/lab/read">03 Nghe – đọc</a><a href="#/lab/tier">04 Ba nhịp</a><a href="#/lab/rag">05 Hỏi đáp</a><a href="#/lab/trace">06 Soi AI</a>
+          </div>
+        </header>
+
+        <div class="notice">
+          <b>Cách đọc nhãn:</b> <span class="badge">thuật toán</span> là tính toán thật trên máy (chấm, so khớp, thống kê). <span class="badge gold">soạn sẵn</span> là nội dung mẫu có kiểm duyệt để demo ổn định. <span class="badge blue">AI thật</span> chỉ xuất hiện khi bạn tự kết nối khóa API.
+        </div>
+
+        <!-- LAB 01 -->
+        <section class="lab" id="lab-outline" data-lab="outline">
+          <div class="lab-head">
+            <span class="lab-num">01</span>
+            <div class="lab-title"><h2>Xưởng dàn ý</h2><p>AI dựng khung — em viết phần thịt.</p></div>
+            <div class="lab-badges"><span class="badge gold">soạn sẵn</span><span class="badge blue" data-needs-ai hidden>AI thật</span></div>
+          </div>
+          <div class="lab-body">
+            <div class="row2">
+              <div class="field">
+                <label for="olGrade">Khối lớp</label>
+                <select id="olGrade">
+                  <option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="olType">Kiểu bài</label>
+                <select id="olType">
+                  <option>Tự sự</option><option>Biểu cảm</option><option>Thuyết minh</option><option>Nghị luận xã hội</option><option>Nghị luận văn học</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Đề mẫu</span>
+              <div class="chips" id="olPresets"></div>
+            </div>
+            <div class="field">
+              <label for="olPrompt">Đề bài (sửa được)</label>
+              <textarea id="olPrompt" rows="3" spellcheck="false">Kể lại một trải nghiệm đáng nhớ của em với người thân trong gia đình.</textarea>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn primary" id="olRun">Dựng dàn ý</button>
+              <button type="button" class="btn ghost" id="olCopy">Sao chép prompt cho AI thật <svg class="ico"><use href="#i-copy"/></svg></button>
+              <button type="button" class="btn ghost" id="olLLM" hidden>Chạy bằng AI thật</button>
+            </div>
+            <div class="out" id="olResult" aria-live="polite">
+              <div class="out-empty">Chọn một đề mẫu rồi bấm <b>Dựng dàn ý</b>.</div>
+            </div>
+            <p class="method">Cách làm: bản demo tra trong 6 dàn ý đã soạn theo đúng kiểu bài. Với đề tự nhập, khung chỉ là gợi ý chung — hãy dùng prompt kèm theo với một AI thật để có dàn ý bám sát đề.</p>
+          </div>
+        </section>
+
+        <!-- LAB 02 -->
+        <section class="lab" id="lab-score" data-lab="score">
+          <div class="lab-head">
+            <span class="lab-num">02</span>
+            <div class="lab-title"><h2>Chấm nháp theo rubric</h2><p>Điểm là gợi ý. Người quyết định là thầy cô.</p></div>
+            <div class="lab-badges"><span class="badge">thuật toán</span><span class="badge blue" data-needs-ai hidden>AI thật</span></div>
+          </div>
+          <div class="lab-body">
+            <div class="row2">
+              <div class="field">
+                <label for="scRubric">Kiểu bài</label>
+                <select id="scRubric">
+                  <option value="narrative">Tự sự / kể chuyện</option>
+                  <option value="expressive">Biểu cảm</option>
+                  <option value="argument">Nghị luận</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="label">Bài mẫu</span>
+                <div class="chips">
+                  <button type="button" class="chip" id="scSampleGood">Bài khá (tự sự)</button>
+                  <button type="button" class="chip" id="scSampleWeak">Bài yếu (tự sự)</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="scText">Dán bài viết của học sinh</label>
+              <textarea id="scText" rows="9" placeholder="Dán bài viết vào đây…"></textarea>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn primary" id="scRun">Chấm nháp</button>
+              <button type="button" class="btn ghost" id="scLLM" hidden>Nhận xét sâu bằng AI thật</button>
+            </div>
+            <div class="out" id="scResult" aria-live="polite">
+              <div class="out-empty">Dán bài hoặc chọn bài mẫu để xem cách thuật toán “đọc” một bài viết.</div>
+            </div>
+            <p class="method">Cách làm: đếm tiếng, đo độ dài câu, tìm từ nối, từ cảm xúc, dẫn chứng, mức lặp — rồi quy về 4 tiêu chí. Đây là <b>chấm tham khảo</b>, không thay thế đánh giá của giáo viên. Hãy đọc phần “AI đã đếm gì” để kiểm tra.</p>
+          </div>
+        </section>
+
+        <!-- LAB 03 -->
+        <section class="lab" id="lab-read" data-lab="read">
+          <div class="lab-head">
+            <span class="lab-num">03</span>
+            <div class="lab-title"><h2>Nghe mẫu — đọc lại</h2><p>Học sinh nghe chính mình, rồi tự sửa nhịp.</p></div>
+            <div class="lab-badges"><span class="badge">trình duyệt</span><span class="badge warm">cần micro</span></div>
+          </div>
+          <div class="lab-body">
+            <div class="row2">
+              <div class="field">
+                <label for="rdPoem">Chọn bài đọc</label>
+                <select id="rdPoem"></select>
+              </div>
+              <div class="field">
+                <label for="rdRate">Tốc độ đọc mẫu: <output id="rdRateVal">0.9×</output></label>
+                <input type="range" id="rdRate" min="0.7" max="1.2" step="0.05" value="0.9">
+              </div>
+            </div>
+            <div class="poem-box">
+              <div class="poem-lines" id="rdText"></div>
+              <p class="poem-hint" id="rdHint"></p>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn primary" id="rdPlay">Nghe đọc mẫu</button>
+              <button type="button" class="btn ghost" id="rdStop">Dừng</button>
+              <button type="button" class="btn warm" id="rdListen">Đọc lại (bật micro)</button>
+            </div>
+            <p class="lab-status" id="rdStatus" aria-live="polite">Chọn bài, nghe mẫu, rồi đọc lại. Trình duyệt sẽ chấm phần trăm khớp theo từng từ.</p>
+            <div class="out" id="rdResult" aria-live="polite">
+              <div class="out-empty">Kết quả đọc lại sẽ hiện ở đây, kèm những từ chưa khớp.</div>
+            </div>
+            <p class="method">Cách làm: dùng Web Speech API (giọng đọc) và Speech Recognition (nghe) có sẵn trong trình duyệt — không gửi dữ liệu lên máy chủ. Hoạt động tốt nhất trên Chrome/Edge. Nếu trường dùng trình duyệt khác, hãy dùng chế độ nghe mẫu.</p>
+          </div>
+        </section>
+
+        <!-- LAB 04 -->
+        <section class="lab" id="lab-tier" data-lab="tier">
+          <div class="lab-head">
+            <span class="lab-num">04</span>
+            <div class="lab-title"><h2>Ba nhịp phân hoá</h2><p>Cùng chuẩn đầu ra, khác mức hỗ trợ.</p></div>
+            <div class="lab-badges"><span class="badge gold">soạn sẵn</span></div>
+          </div>
+          <div class="lab-body">
+            <div class="field">
+              <span class="label">Chọn ngữ liệu</span>
+              <div class="chips" id="trPresets"></div>
+            </div>
+            <div class="source-box" id="trText"></div>
+            <div class="lab-actions">
+              <button type="button" class="btn primary" id="trRun">Tạo ba nhịp</button>
+            </div>
+            <div class="out" id="trResult" aria-live="polite">
+              <div class="out-empty">Chọn một ngữ liệu để xem ba mức nhiệm vụ soạn sẵn.</div>
+            </div>
+            <p class="method">Nguyên tắc: nhóm “nâng đỡ” không bị hạ chuẩn. Các em vẫn phải đọc văn bản và trả lời — chỉ được chia nhỏ bước và thêm chú thích.</p>
+          </div>
+        </section>
+
+        <!-- LAB 05 -->
+        <section class="lab" id="lab-rag" data-lab="rag">
+          <div class="lab-head">
+            <span class="lab-num">05</span>
+            <div class="lab-title"><h2>Hỏi đáp trên văn bản</h2><p>Trả lời kèm nguồn — hoặc nói “không có trong văn bản”.</p></div>
+            <div class="lab-badges"><span class="badge">thuật toán</span><span class="badge gold">soạn sẵn</span><span class="badge blue" data-needs-ai hidden>AI thật</span></div>
+          </div>
+          <div class="lab-body">
+            <div class="field">
+              <span class="label">Chọn văn bản</span>
+              <div class="chips" id="ragPresets"></div>
+            </div>
+            <div class="field">
+              <label for="ragText">Văn bản (có thể sửa hoặc dán văn bản của bạn)</label>
+              <textarea id="ragText" rows="8" spellcheck="false"></textarea>
+            </div>
+            <div class="field">
+              <label for="ragQ">Câu hỏi của học sinh</label>
+              <input type="text" id="ragQ" placeholder="Ví dụ: Vì sao Đèo Ngang hiểm trở?">
+              <div class="chips" id="ragQs"></div>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn primary" id="ragRun">Trả lời từ văn bản</button>
+              <button type="button" class="btn ghost" id="ragLLM" hidden>Trả lời bằng AI thật</button>
+            </div>
+            <div class="out" id="ragResult" aria-live="polite">
+              <div class="out-empty">Đặt câu hỏi để xem câu trả lời kèm câu nguồn được đánh dấu.</div>
+            </div>
+            <p class="method">Cách làm: tách văn bản thành câu, so khớp từ khoá với câu hỏi, trả về 2 câu gần nhất và tô sáng. Với câu hỏi nằm trong bộ câu hỏi soạn sẵn, câu trả lời được biên soạn để làm mẫu cách trích nguồn.</p>
+          </div>
+        </section>
+
+        <!-- LAB 06 -->
+        <section class="lab" id="lab-trace" data-lab="trace">
+          <div class="lab-head">
+            <span class="lab-num">06</span>
+            <div class="lab-title"><h2>Soi dấu vết AI</h2><p>Một chỉ báo để trò chuyện, không phải để buộc tội.</p></div>
+            <div class="lab-badges"><span class="badge">thuật toán</span></div>
+          </div>
+          <div class="lab-body">
+            <div class="field">
+              <span class="label">Bài mẫu</span>
+              <div class="chips">
+                <button type="button" class="chip" id="tcHS">Học sinh viết (tự sự)</button>
+                <button type="button" class="chip" id="tcAI">Nghi do AI viết (nghị luận)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tcText">Dán đoạn văn cần xem</label>
+              <textarea id="tcText" rows="8" placeholder="Dán đoạn văn…"></textarea>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn primary" id="tcRun">Xem dấu vết</button>
+            </div>
+            <div class="out" id="tcResult" aria-live="polite">
+              <div class="out-empty">Dán đoạn văn hoặc chọn bài mẫu. Kết quả kèm lời nhắc: đây không phải bằng chứng gian lận.</div>
+            </div>
+            <p class="method">Cách làm: đo độ đều của câu, tìm cụm văn mẫu, đếm cụm 3–4 tiếng lặp lại. Học sinh viết vội thường có câu vụn; văn do máy viết thường đều và “trơn”. Cả hai đều có thể vô tội.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 04 · GIÁO ÁN ================= -->
+      <section class="page" id="page-giao-an" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>04 · Giáo án mẫu</p>
+          <h1>Ba giáo án, một nguyên tắc: <em>AI không đứng ở bục giảng</em></h1>
+          <p class="lede">Mỗi giáo án ghi rõ: hoạt động nào dùng AI, giáo viên làm gì, sản phẩm của học sinh là gì — và phương án dự phòng khi mất mạng.</p>
+        </header>
+
+        <details class="lesson" open>
+          <summary>
+            <span class="lesson-k">Ngữ văn 6 · 45 phút</span>
+            <span class="lesson-t">Đọc hiểu thơ: “Bánh trôi nước” — Hồ Xuân Hương</span>
+            <span class="lesson-badges"><span class="badge">lab 04</span><span class="badge">lab 03</span></span>
+          </summary>
+          <div class="lesson-body">
+            <div class="lesson-meta">
+              <div><span>Yêu cầu cần đạt</span><p>Nhận biết được hình ảnh ẩn dụ; nêu cảm nhận về vẻ đẹp và thân phận người phụ nữ; đọc diễn cảm bài thơ.</p></div>
+              <div><span>Học liệu</span><p>SGK, phiếu ba nhịp (in từ lab 04), thiết bị phát âm thanh.</p></div>
+              <div><span>AI ở đâu</span><p>Chuẩn bị: 3 nhịp câu hỏi. Trong giờ: nghe mẫu – đọc lại. Không dùng AI để “giảng thay”.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="grid-table lesson-table">
+                <thead><tr><th scope="col">Phút</th><th scope="col">Hoạt động</th><th scope="col">AI / công cụ</th><th scope="col">Vai trò giáo viên</th><th scope="col">Sản phẩm</th></tr></thead>
+                <tbody>
+                  <tr><td>0–5</td><td>Khởi động: nghe bài thơ qua giọng đọc máy, đoán cảm xúc.</td><td>Lab 03 — nghe mẫu.</td><td>Hỏi: “Giọng đọc này vui hay buồn? Vì sao?”</td><td>1 câu dự đoán.</td></tr>
+                  <tr><td>5–12</td><td>Đọc – hiểu nghĩa đen: bánh trôi làm thế nào?</td><td>Không dùng AI.</td><td>Cho xem tranh/ảnh; giải nghĩa “bảy nổi ba chìm”.</td><td>Phiếu 3 dòng.</td></tr>
+                  <tr><td>12–20</td><td>Phát hiện ẩn dụ: bánh ↔ người phụ nữ.</td><td>Lab 04 — nhóm nâng đỡ có chú thích.</td><td>Đi từng nhóm, hỏi “bằng chứng nào?”.</td><td>Bảng 2 cột.</td></tr>
+                  <tr><td>20–32</td><td>Ba nhịp: nhóm nâng đỡ / chuẩn / thử thách.</td><td>Phiếu in từ lab 04.</td><td>Không đọc đáp án; gợi ý bằng câu hỏi.</td><td>Câu trả lời viết tay.</td></tr>
+                  <tr><td>32–40</td><td>Đọc diễn cảm: 2–3 em đọc, lớp nghe % khớp.</td><td>Lab 03 — micro.</td><td>Nhận xét nhịp, không chấm điểm kỹ thuật.</td><td>Bản ghi nhận xét.</td></tr>
+                  <tr><td>40–45</td><td>Kết: một câu hỏi mở “Nếu em là chiếc bánh…”.</td><td>Không dùng AI.</td><td>Giữ im lặng 30 giây cho học sinh nghĩ.</td><td>1 câu viết ra giấy.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="lesson-foot">
+              <div><b>Đánh giá:</b> phiếu 3 dòng (hiểu nghĩa), bảng 2 cột (ẩn dụ), câu trả lời cá nhân (cảm nhận). Không chấm phần trăm đọc.</div>
+              <div><b>Nếu mất mạng:</b> dùng bản in ba nhịp; giáo viên đọc mẫu trực tiếp; học sinh đọc theo cặp và tự nhận xét nhịp.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="lesson">
+          <summary>
+            <span class="lesson-k">Ngữ văn 7 · 45 phút</span>
+            <span class="lesson-t">Nói – nghe: đọc diễn cảm “Bạn đến chơi nhà”</span>
+            <span class="lesson-badges"><span class="badge">lab 03</span></span>
+          </summary>
+          <div class="lesson-body">
+            <div class="lesson-meta">
+              <div><span>Yêu cầu cần đạt</span><p>Đọc đúng nhịp, thể hiện được giọng hóm hỉnh và ấm áp; nhận xét được cách đọc của bạn.</p></div>
+              <div><span>Học liệu</span><p>SGK, điện thoại/máy tính có micro, phiếu nhận xét 3 tiêu chí.</p></div>
+              <div><span>AI ở đâu</span><p>Nghe mẫu và so khớp từ; AI không cho điểm, học sinh tự nhận xét.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="grid-table lesson-table">
+                <thead><tr><th scope="col">Phút</th><th scope="col">Hoạt động</th><th scope="col">AI / công cụ</th><th scope="col">Vai trò giáo viên</th><th scope="col">Sản phẩm</th></tr></thead>
+                <tbody>
+                  <tr><td>0–6</td><td>Nghe hai bản đọc: một đều đều, một có nhịp.</td><td>Lab 03, đổi tốc độ 0.8× / 1.0×.</td><td>Hỏi: “Bản nào khiến em tin ông đồ đang vui?”</td><td>1 lựa chọn + lí do.</td></tr>
+                  <tr><td>6–14</td><td>Phân tích nhịp 4/3 và câu cuối.</td><td>Không dùng AI.</td><td>Đánh dấu nhịp lên bảng; mời 1 em đọc mẫu.</td><td>Bài thơ có kí hiệu nhịp.</td></tr>
+                  <tr><td>14–22</td><td>Luyện cặp: đọc – nghe – góp ý.</td><td>Không dùng AI (tránh ồn).</td><td>Đi từng cặp, chỉ 1 điểm cần sửa.</td><td>Phiếu 3 tiêu chí.</td></tr>
+                  <tr><td>22–34</td><td>3 em đọc trước lớp; máy so khớp từ.</td><td>Lab 03 — micro.</td><td>Bảo vệ không khí: vỗ tay cho nỗ lực, không xếp hạng.</td><td>% khớp + 2 nhận xét.</td></tr>
+                  <tr><td>34–42</td><td>Thảo luận: đọc hay có cần “giống máy” không?</td><td>Không dùng AI.</td><td>Dẫn dắt: giọng người quan trọng hơn độ chính xác tuyệt đối.</td><td>Ý kiến cá nhân.</td></tr>
+                  <tr><td>42–45</td><td>Chốt: chọn 1 câu thơ để đọc cho người thân nghe.</td><td>Không dùng AI.</td><td>Giao việc về nhà: ghi âm 30 giây.</td><td>Bản ghi âm.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="lesson-foot">
+              <div><b>Đánh giá:</b> phiếu nhận xét chéo 3 tiêu chí (nhịp – giọng – biểu cảm). Không dùng % khớp làm điểm.</div>
+              <div><b>Nếu mất mạng:</b> giáo viên đọc mẫu; học sinh đọc theo cặp; phiếu nhận xét giấy.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="lesson">
+          <summary>
+            <span class="lesson-k">Ngữ văn 9 · 90 phút (2 tiết)</span>
+            <span class="lesson-t">Viết bài nghị luận xã hội: lòng dũng cảm của tuổi trẻ</span>
+            <span class="lesson-badges"><span class="badge">lab 01</span><span class="badge">lab 02</span><span class="badge">lab 06</span></span>
+          </summary>
+          <div class="lesson-body">
+            <div class="lesson-meta">
+              <div><span>Yêu cầu cần đạt</span><p>Viết được bài nghị luận có luận điểm, dẫn chứng, phản biện; biết ghi nguồn khi dùng tư liệu.</p></div>
+              <div><span>Học liệu</span><p>Đề bài, rubric 4 mức, phiếu “3 điều không làm với AI”.</p></div>
+              <div><span>AI ở đâu</span><p>Dàn ý gợi ý (không dùng nguyên văn), chấm nháp sau khi viết, soi dấu vết để mở trò chuyện.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="grid-table lesson-table">
+                <thead><tr><th scope="col">Phút</th><th scope="col">Hoạt động</th><th scope="col">AI / công cụ</th><th scope="col">Vai trò giáo viên</th><th scope="col">Sản phẩm</th></tr></thead>
+                <tbody>
+                  <tr><td>0–10</td><td>Khởi động: kể một lần em im lặng.</td><td>Không dùng AI.</td><td>Giữ an toàn cảm xúc; không bắt chia sẻ.</td><td>1 câu viết riêng.</td></tr>
+                  <tr><td>10–20</td><td>Đọc đề, xác định vấn đề – thể loại – phạm vi.</td><td>Không dùng AI.</td><td>Gạch chân từ khoá; hỏi “dẫn chứng lấy từ đâu?”.</td><td>Đề được đánh dấu.</td></tr>
+                  <tr><td>20–32</td><td>Dàn ý cá nhân, sau đó so với dàn ý mẫu.</td><td>Lab 01 (giáo viên chiếu, không phát nguyên văn).</td><td>So sánh: mẫu thiếu gì? Em thêm gì?</td><td>Dàn ý 3 phần.</td></tr>
+                  <tr><td>32–65</td><td>Viết bài tại lớp (không dùng thiết bị).</td><td>Không dùng AI.</td><td>Quan sát quá trình; ghi chú em cần hỗ trợ.</td><td>Bài viết tay.</td></tr>
+                  <tr><td>65–78</td><td>Chấm nháp một bài mẫu, cả lớp sửa.</td><td>Lab 02.</td><td>Hỏi: “AI bỏ sót gì ở bài này?”.</td><td>3 việc cần sửa.</td></tr>
+                  <tr><td>78–86</td><td>Tự soi bài của mình (không công khai).</td><td>Lab 06.</td><td>Nhắc: chỉ để tự sửa, không để kết luận về bạn khác.</td><td>Phiếu tự soi.</td></tr>
+                  <tr><td>86–90</td><td>Cam kết minh bạch khi dùng AI.</td><td>Phiếu “3 điều không làm”.</td><td>Cùng kí; dán ở góc lớp.</td><td>Phiếu lớp.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="lesson-foot">
+              <div><b>Đánh giá:</b> rubric 4 mức (nội dung 4 – cấu trúc 3 – diễn đạt 2 – sáng tạo 1); nhận xét có dẫn chứng; điểm do giáo viên.</div>
+              <div><b>Nếu mất mạng:</b> dùng dàn ý in sẵn và rubric giấy; phần soi dấu vết bỏ qua, thay bằng vấn đáp 3 câu.</div>
+            </div>
+          </div>
+        </details>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Dành cho người đứng lớp tập huấn</p>
+            <h2>Khung 45 phút cho buổi demo</h2>
+          </div>
+          <ol class="runline">
+            <li><span class="t">0–3′</span><div><b>Một câu hỏi</b><p>“Tuần này, việc gì trong giờ Văn khiến thầy cô mệt nhất?” — ghi lên bảng.</p></div></li>
+            <li><span class="t">3–15′</span><div><b>Chấm nháp</b><p>Lab 02 với bài yếu. Mời 2 giáo viên đọc kết quả và phản biện: “AI sai ở đâu?”.</p></div></li>
+            <li><span class="t">15–25′</span><div><b>Dàn ý + ba nhịp</b><p>Lab 01 và 04. Yêu cầu mỗi tổ đổi một chi tiết cho phù hợp lớp mình.</p></div></li>
+            <li><span class="t">25–35′</span><div><b>Nghe – đọc</b><p>Lab 03. Một người đọc, cả phòng nghe % khớp — trải nghiệm trực tiếp.</p></div></li>
+            <li><span class="t">35–45′</span><div><b>Ranh giới</b><p>Lab 06 + năm nguyên tắc. Kết bằng một cam kết viết tay.</p></div></li>
+          </ol>
+          <div class="two-col">
+            <div class="panel-soft">
+              <h3>Chuẩn bị trước 10 phút</h3>
+              <ul class="list">
+                <li>Mở sẵn 3 tab: lab 02, lab 03, lab 06.</li>
+                <li>Chuẩn bị 1 bài viết thật (đã xin phép, che tên).</li>
+                <li>Kiểm tra micro và âm lượng; thử đọc 1 câu.</li>
+                <li>In sẵn phiếu “3 điều không làm”.</li>
+              </ul>
+            </div>
+            <div class="panel-soft">
+              <h3>Ba câu chốt buổi</h3>
+              <ul class="list">
+                <li>AI làm phần lặp lại; thầy cô làm phần con người.</li>
+                <li>Không kiểm chứng được thì không dùng.</li>
+                <li>Học sinh phải là tác giả, không phải người duyệt bản nháp của máy.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 05 · PROMPT ================= -->
+      <section class="page" id="page-prompt" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>05 · Thư viện prompt</p>
+          <h1>Những câu lệnh dùng được ngay</h1>
+          <p class="lede">Mỗi prompt đã có sẵn chỗ trống {{…}} để điền. Sao chép, thay phần trong ngoặc, rồi dán vào AI bạn dùng. Nguyên tắc chung: <b>nêu vai trò – nêu lớp – nêu sản phẩm – cấm bịa – yêu cầu nêu nguồn.</b></p>
+        </header>
+        <div class="prompt-tools">
+          <div class="search">
+            <label class="sr-only" for="prSearch">Tìm prompt</label>
+            <input type="search" id="prSearch" placeholder="Tìm theo từ khoá: rubric, dàn ý, Hán Việt…" autocomplete="off">
+          </div>
+          <div class="chips" id="prCats"></div>
+          <p class="prompt-count" id="prCount"></p>
+        </div>
+        <div class="prompt-list" id="prList"></div>
+        <div class="notice">
+          <b>Lưu ý:</b> prompt càng cụ thể, kết quả càng dùng được. Nếu AI trả lời chung chung, hãy thêm: “Hãy hỏi lại tôi 3 câu trước khi làm nếu thiếu thông tin.”
+        </div>
+      </section>
+
+      <!-- ================= 06 · HỌC SINH ================= -->
+      <section class="page" id="page-hoc-sinh" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>06 · Góc học sinh</p>
+          <h1>Phía học sinh: <em>hỏi, nghĩ, rồi viết</em></h1>
+          <p class="lede">Đây là những gì học sinh sẽ nhìn thấy. Không có nút “viết hộ”. Có một gia sư biết hỏi ngược, một bộ thẻ Hán Việt, và một lời mời đọc to.</p>
+        </header>
+
+        <div class="student-grid">
+          <section class="panel chat-panel" aria-label="Gia sư Văn ảo">
+            <div class="panel-head">
+              <div><span class="panel-k">Gia sư Văn</span><h2>Hỏi để em tự viết</h2></div>
+              <span class="badge">kịch bản demo</span>
+            </div>
+            <div class="chat-log" id="tutorLog" aria-live="polite"></div>
+            <div class="chips" id="tutorSuggest"></div>
+            <form class="chat-form" id="tutorForm">
+              <label class="sr-only" for="tutorInput">Nhập câu hỏi</label>
+              <input type="text" id="tutorInput" placeholder="Em muốn hỏi gì?" autocomplete="off">
+              <button type="submit" class="btn primary">Gửi</button>
+            </form>
+            <p class="method">Rào chắn: khi bị nhờ viết hộ, gia sư từ chối và hỏi ngược. Đây là nguyên tắc thiết kế, không phải lỗi.</p>
+          </section>
+
+          <section class="panel" aria-label="Thẻ Hán Việt">
+            <div class="panel-head">
+              <div><span class="panel-k">Từ Hán Việt</span><h2>Lật thẻ, nhớ nghĩa</h2></div>
+              <span class="badge warm" id="fcCount">0/12</span>
+            </div>
+            <button type="button" class="flashcard" id="fcCard" aria-label="Lật thẻ">
+              <span class="fc-face fc-front"><span class="fc-word" id="fcWord">sơn hà</span><span class="fc-tip">chạm để xem nghĩa</span></span>
+              <span class="fc-face fc-back"><span class="fc-mean" id="fcMeaning"></span><span class="fc-ex" id="fcExample"></span></span>
+            </button>
+            <div class="fc-actions">
+              <button type="button" class="btn ghost" id="fcAgain">Ôn lại sau</button>
+              <button type="button" class="btn primary" id="fcGood">Đã nhớ</button>
+            </div>
+            <p class="method">12 từ thường gặp trong văn bản THCS. Học sinh có thể tự thêm thẻ bằng cách sửa tệp <code>js/data.js</code>.</p>
+          </section>
+        </div>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Đọc to</p>
+            <h2>Một bài thơ, hai lần nghe</h2>
+            <p class="sec-sub">Lần một: nghe máy đọc. Lần hai: em đọc và nghe lại chính mình. Việc nghe lại giúp phát hiện chỗ ngắt nhịp sai mà đọc thầm không thấy.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="#/lab/read">Mở phòng đọc <svg class="ico"><use href="#i-mic"/></svg></a>
+            <a class="btn ghost" href="#/dao-duc">Xem phiếu ghi nguồn AI</a>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Minh bạch</p>
+            <h2>Phiếu ghi nguồn khi có dùng AI</h2>
+          </div>
+          <div class="citation-card">
+            <p class="cc-title">Phiếu ghi nguồn — dán vào cuối bài</p>
+            <div class="cc-line"><span>Bài viết:</span><i>……………………………………………………</i></div>
+            <div class="cc-line"><span>Em đã dùng AI để:</span><i>gợi ý ý tưởng / kiểm tra chính tả / hỏi nghĩa từ (khoanh)</i></div>
+            <div class="cc-line"><span>Công cụ:</span><i>………………………</i><span>Ngày:</span><i>………………</i></div>
+            <div class="cc-line"><span>Phần em tự viết:</span><i>toàn bộ bài / từ đoạn …… đến đoạn ……</i></div>
+            <p class="cc-note">Ghi nguồn không làm bài kém đi. Nó cho thấy em trung thực — và biết mình đang học gì.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 07 · ĐẠO ĐỨC ================= -->
+      <section class="page" id="page-dao-duc" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>07 · Đạo đức &amp; an toàn</p>
+          <h1>Năm nguyên tắc để AI không làm hỏng <em>việc học Văn</em></h1>
+          <p class="lede">Không cần biết AI hoạt động thế nào để dạy tốt với nó. Chỉ cần giữ năm nguyên tắc và một thói quen: kiểm chứng trước khi tin.</p>
+        </header>
+
+        <div class="principle-grid">
+          <article class="principal"><span class="p-no">1</span><h3>Minh bạch</h3><p>Nói rõ khi dùng AI: trong giáo án, trong bài của học sinh, trong phản hồi. Không giấu vì sợ bị đánh giá.</p></article>
+          <article class="principal"><span class="p-no">2</span><h3>Kiểm chứng</h3><p>Mọi dẫn chứng, số liệu, câu thơ phải đối chiếu SGK hoặc nguồn chính thống. Không kiểm chứng được thì không dùng.</p></article>
+          <article class="principal"><span class="p-no">3</span><h3>Tác giả là học sinh</h3><p>AI có thể gợi ý, hỏi ngược, sửa lỗi — nhưng câu chữ cuối cùng, cảm xúc cuối cùng phải của em.</p></article>
+          <article class="principal"><span class="p-no">4</span><h3>Riêng tư</h3><p>Không dán bài của học sinh kèm tên, địa chỉ, hoàn cảnh gia đình lên công cụ công khai. Che tên trước khi dùng.</p></article>
+          <article class="principal"><span class="p-no">5</span><h3>Công bằng</h3><p>Em không có điện thoại, không có mạng vẫn phải học được. Mọi hoạt động AI cần có đường thay thế bằng giấy và lời nói.</p></article>
+        </div>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Phân vai</p>
+            <h2>Thang trách nhiệm</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="grid-table role-table">
+              <thead><tr><th scope="col">Việc</th><th scope="col">AI được làm</th><th scope="col">Giáo viên phải làm</th><th scope="col">Học sinh phải làm</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tìm ý</th><td>Đặt câu hỏi gợi mở, đưa 3 hướng.</td><td>Kiểm tra hướng nào phù hợp lớp.</td><td>Chọn hướng, viết ý bằng lời mình.</td></tr>
+                <tr><th scope="row">Viết</th><td>Không viết hộ. Có thể nêu cấu trúc.</td><td>Quan sát quá trình, hỏi “vì sao em chọn chi tiết này?”.</td><td>Viết bản nháp của mình.</td></tr>
+                <tr><th scope="row">Chấm</th><td>Nhận xét theo rubric, chỉ ra lỗi.</td><td>Quyết định điểm; đọc lại nhận xét máy.</td><td>Đọc nhận xét, sửa bài, hỏi lại chỗ chưa hiểu.</td></tr>
+                <tr><th scope="row">Dẫn chứng</th><td>Gợi ý nguồn có thể có.</td><td>Kiểm chứng từng nguồn.</td><td>Ghi nguồn vào bài.</td></tr>
+                <tr><th scope="row">Đánh giá AI</th><td>Không tự đánh giá mình.</td><td>Dạy học sinh nhận diện dấu hiệu bịa.</td><td>Hỏi lại, tra chéo, nêu nghi ngờ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Trước khi giao một bài có AI</p>
+            <h2>Danh sách kiểm tra 6 mục</h2>
+          </div>
+          <div class="checklist" id="ethicsCheck">
+            <label><input type="checkbox" value="1"><span>Tôi đã thử prompt này ít nhất một lần và đọc kết quả.</span></label>
+            <label><input type="checkbox" value="2"><span>Tôi biết chỗ nào AI có thể bịa và đã chuẩn bị cách kiểm chứng.</span></label>
+            <label><input type="checkbox" value="3"><span>Học sinh được nói rõ AI được dùng để làm gì, không được làm gì.</span></label>
+            <label><input type="checkbox" value="4"><span>Có phương án thay thế cho em không có thiết bị hoặc mạng.</span></label>
+            <label><input type="checkbox" value="5"><span>Tôi không dán bài của học sinh kèm thông tin cá nhân lên công cụ.</span></label>
+            <label><input type="checkbox" value="6"><span>Tôi đã dành thời gian hỏi học sinh về quá trình, không chỉ sản phẩm.</span></label>
+          </div>
+          <div class="check-progress"><span id="checkBar"></span></div>
+          <p class="check-count" id="checkCount">0/6 mục đã kiểm</p>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Kỹ năng sống còn</p>
+            <h2>Ba bước phát hiện AI bịa</h2>
+          </div>
+          <div class="steps3">
+            <div><span class="s-no">1</span><h3>Đòi nguồn</h3><p>“Dẫn chứng này ở tác phẩm nào, trang bao nhiêu, bản dịch của ai?” Nếu AI đổi câu trả lời khi hỏi lại, đó là dấu hiệu.</p></div>
+            <div><span class="s-no">2</span><h3>Tra chéo</h3><p>Mở SGK, tuyển tập, hoặc hỏi một AI khác. Không thấy ở đâu thì coi như không có.</p></div>
+            <div><span class="s-no">3</span><h3>Hỏi người</h3><p>Đưa nghi ngờ cho giáo viên hoặc thủ thư. Một câu hỏi tốt còn giá trị hơn một câu trả lời đẹp.</p></div>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Dùng để vấn đáp</p>
+            <h2>Năm câu hỏi cho học sinh</h2>
+          </div>
+          <ol class="qlist">
+            <li>“Chi tiết nào trong bài em thích nhất? Vì sao em chọn chi tiết ấy?”</li>
+            <li>“Nếu bỏ đoạn thứ hai đi, bài sẽ mất gì?”</li>
+            <li>“Em đã tìm dẫn chứng này ở đâu? Cho thầy/cô xem.”</li>
+            <li>“Nếu phải viết lại mở bài trong 3 phút, em sẽ bắt đầu bằng gì?”</li>
+            <li>“Phần nào em thấy chưa chắc? Chúng ta cùng xem.”</li>
+          </ol>
+          <p class="principle">Mục đích của những câu hỏi này không phải để “bắt lỗi”, mà để học sinh thấy: <b>quá trình viết quan trọng hơn sản phẩm hoàn hảo</b>.</p>
+        </section>
+
+        <section class="block block-note">
+          <p class="eyebrow"><span class="rule"></span>Nguồn &amp; ghi chú</p>
+          <p>Bản demo tham khảo cách tổ chức từ <a href="https://ktzung.github.io/NhipCau/" target="_blank" rel="noopener">Nhịp Câu</a> và <a href="https://ktzung.github.io/ai-for-math/#/1" target="_blank" rel="noopener">AI for Math</a>. Khung năng lực AI tham khảo tinh thần UNESCO AI Competency Framework for Teachers (2024); Chương trình GDPT 2018 môn Ngữ văn của Bộ GD&amp;ĐT. Nội dung văn bản dùng trong demo là bản quyền công cộng hoặc do người biên soạn tự viết.</p>
+        </section>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <div class="foot-brand"><span class="mark small" aria-hidden="true">文</span><span><b>Ngữ văn số · THCS</b><br>Bản demo cho giảng viên Ngữ văn — tập huấn Nghệ An 2026.</span></div>
+      <div class="foot-note">Chạy hoàn toàn trên trình duyệt · Không thu thập dữ liệu · Kết quả AI chỉ mang tính gợi ý, cần được kiểm chứng.</div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="aiDialog" class="ai-dialog">
+  <form method="dialog" class="ai-form" id="aiForm">
+    <div class="ai-head">
+      <div><span class="panel-k">Tùy chọn</span><h2>Kết nối AI thật</h2></div>
+      <button type="button" class="ai-close" id="aiClose" aria-label="Đóng">✕</button>
+    </div>
+    <p class="ai-note">Mặc định mọi phòng lab chạy mô phỏng/ thuật toán cục bộ. Nếu muốn xem một mô hình ngôn ngữ thật, nhập khóa API tương thích OpenAI. Khóa chỉ lưu trong <code>localStorage</code> của trình duyệt này và chỉ gửi tới địa chỉ bạn nhập.</p>
+    <div class="field"><label for="aiBase">Địa chỉ API (base URL)</label><input type="url" id="aiBase" placeholder="https://api.openai.com/v1" spellcheck="false"></div>
+    <div class="field"><label for="aiModel">Tên mô hình</label><input type="text" id="aiModel" placeholder="gpt-4o-mini" spellcheck="false"></div>
+    <div class="field"><label for="aiKey">Khóa API</label><input type="password" id="aiKey" placeholder="sk-…" autocomplete="off" spellcheck="false"></div>
+    <label class="ai-check"><input type="checkbox" id="aiRemember"> Lưu khóa trên máy này (chỉ dùng cho buổi demo)</label>
+    <p class="ai-status" id="aiStatus" aria-live="polite"></p>
+    <div class="ai-actions">
+      <button type="button" class="btn ghost" id="aiTest">Kiểm tra kết nối</button>
+      <button type="button" class="btn primary" id="aiSave">Lưu &amp; bật</button>
+      <button type="button" class="btn ghost" id="aiClear">Xóa khóa</button>
+    </div>
+    <p class="ai-fine">Gợi ý: OpenRouter, Groq, hoặc Gemini qua endpoint tương thích OpenAI. Không dùng khóa của trường trên máy công cộng. Khi bật, các lab 01, 02, 05 sẽ có thêm nút “chạy bằng AI thật”.</p>
+  </form>
+</dialog>
+
+<noscript><div class="noscript">Trang này cần JavaScript để chạy các phòng lab. Bạn vẫn có thể đọc toàn bộ nội dung tĩnh.</div></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/algo.js"></script>
+<script src="js/app.js"></script>
+<script src="js/labs.js"></script>
+</body>
+</html>
