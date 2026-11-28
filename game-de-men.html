@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dế Mèn: Bờ Cỏ Hoàng Hôn — Game Đọc Hiểu Ngữ Văn 6</title>
+  <style>
+    :root {
+      --bg-deep: #0f1c18;
+      --bg-surface: #162923;
+      --panel-cream: #fcf9f2;
+      --panel-warm: #f5efe2;
+      --ink-main: #231f1a;
+      --ink-muted: #635a4f;
+      --gold: #d98a2b;
+      --gold-light: #f6c467;
+      --emerald: #1f6f58;
+      --emerald-dark: #144d3d;
+      --crimson: #b84435;
+      --indigo-night: #1d2d44;
+      --line: rgba(120, 102, 78, 0.22);
+      --shadow-lg: 0 24px 60px -18px rgba(8, 16, 13, 0.65);
+      --serif: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #213c32 0%, #0d1814 75%);
+      color: var(--panel-cream);
+      font-family: var(--sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px 32px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(22, 41, 35, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 196, 103, 0.22);
+      border-radius: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), #b56917);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(217, 138, 43, 0.35);
+    }
+
+    .brand-title h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      color: #fefcf7;
+      font-weight: 700;
+    }
+
+    .brand-title p {
+      font-size: 12.5px;
+      color: rgba(252, 249, 242, 0.72);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scene-pills {
+      display: flex;
+      background: rgba(10, 20, 17, 0.6);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 3px;
+    }
+
+    .scene-pill {
+      border: none;
+      background: transparent;
+      color: rgba(252, 249, 242, 0.68);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .scene-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .scene-pill.active {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(31, 111, 88, 0.5);
+    }
+
+    .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fefcf7;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(246, 196, 103, 0.45);
+    }
+
+    /* Main Stage Container */
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 490px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(246, 196, 103, 0.28);
+      background: #182b24;
+      user-select: none;
+    }
+
+    canvas#world {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* HUD inside stage */
+    .stage-hud {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 5;
+      gap: 12px;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      background: rgba(18, 30, 26, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(246, 196, 103, 0.3);
+      color: #fcf9f2;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .meter-track {
+      width: 96px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+
+    /* Interactive Literary Panel (Bottom Dock inside Stage) */
+    .interaction-dock {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .storybook-card {
+      pointer-events: auto;
+      background: rgba(252, 249, 242, 0.94);
+      backdrop-filter: blur(14px);
+      color: var(--ink-main);
+      border: 1px solid rgba(180, 146, 94, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 16px 40px rgba(10, 18, 15, 0.42);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .storybook-card.hidden {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .speaker-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(31, 111, 88, 0.12);
+      color: var(--emerald-dark);
+    }
+
+    .speaker-tag.warn {
+      background: rgba(184, 68, 53, 0.13);
+      color: var(--crimson);
+    }
+
+    .speaker-tag.gold {
+      background: rgba(217, 138, 43, 0.16);
+      color: #9c5d12;
+    }
+
+    .step-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .literary-quote {
+      font-family: var(--serif);
+      font-size: clamp(0.95rem, 1.55vw, 1.08rem);
+      line-height: 1.55;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .literary-quote em {
+      color: var(--emerald-dark);
+      font-style: normal;
+      font-weight: 700;
+      background: rgba(31, 111, 88, 0.1);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    /* Word / Choice Chips */
+    .choices-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .word-card {
+      border: 1.5px solid rgba(31, 111, 88, 0.28);
+      background: #fff;
+      color: var(--ink-main);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      text-align: left;
+    }
+
+    .word-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: #fffdf7;
+      box-shadow: 0 6px 14px rgba(217, 138, 43, 0.18);
+    }
+
+    .word-card.selected {
+      border-color: var(--gold);
+      background: #fff7e3;
+      box-shadow: 0 0 0 3px rgba(217, 138, 43, 0.25);
+    }
+
+    .word-card.correct {
+      border-color: var(--emerald);
+      background: #e8f5ef;
+      color: var(--emerald-dark);
+      cursor: default;
+    }
+
+    .word-card.wrong {
+      border-color: var(--crimson);
+      background: #fdf0ee;
+      color: var(--crimson);
+      animation: headShake 0.4s ease;
+    }
+
+    @keyframes headShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .feedback-banner {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(31, 111, 88, 0.09);
+      border-left: 3.5px solid var(--emerald);
+      color: #193d31;
+    }
+
+    .feedback-banner.warn {
+      background: rgba(184, 68, 53, 0.09);
+      border-left-color: var(--crimson);
+      color: #6e2319;
+    }
+
+    .cta-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px rgba(20, 77, 61, 0.32);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .cta-btn.gold {
+      background: linear-gradient(135deg, #df912e, #b56814);
+      box-shadow: 0 6px 16px rgba(181, 104, 20, 0.35);
+    }
+
+    /* Full Stage Overlays (Intro, Summary, Teacher Guide) */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(12, 24, 20, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-card {
+      max-width: 680px;
+      width: 100%;
+      max-height: 92%;
+      overflow-y: auto;
+      background: var(--panel-cream);
+      color: var(--ink-main);
+      border-radius: 20px;
+      padding: 26px 28px;
+      border: 1px solid rgba(217, 138, 43, 0.45);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      background: rgba(31, 111, 88, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      color: var(--ink-main);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .modal-card p {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .feature-box {
+      background: var(--panel-warm);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .feature-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--emerald-dark);
+      margin-bottom: 4px;
+    }
+
+    .feature-box span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .summary-item {
+      background: var(--panel-warm);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 3.5px solid var(--emerald);
+    }
+
+    .summary-item h4 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald-dark);
+      margin-bottom: 4px;
+    }
+
+    .summary-item p {
+      font-size: 13px;
+      margin: 0;
+      color: var(--ink-main);
+      line-height: 1.45;
+    }
+
+    /* Footer Pedagogical Strip */
+    .pedagogy-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .ped-card {
+      background: rgba(22, 41, 35, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 15px;
+    }
+
+    .ped-card h3 {
+      font-size: 12.5px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .ped-card p {
+      font-size: 12.5px;
+      color: rgba(252, 249, 242, 0.78);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 820px) {
+      .stage-frame { aspect-ratio: auto; height: 590px; }
+      .feature-row, .summary-grid, .pedagogy-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation & Teacher Controls -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">Ngữ Văn 6 · Truyện Đồng Thoại</span>
+        <div class="brand-title">
+          <h1>Bài Học Đường Đời Đầu Tiên — Bờ Cỏ Hoàng Hôn</h1>
+          <p>Trích <em>Dế Mèn phiêu lưu ký</em> (Tô Hoài) · Học liệu tương tác nhập vai</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="scene-pills" role="tablist" aria-label="Chọn cảnh">
+          <button class="scene-pill active" id="tab1" onclick="Game.jumpScene(1)">Cảnh 1: Chân dung</button>
+          <button class="scene-pill" id="tab2" onclick="Game.jumpScene(2)">Cảnh 2: Trêu chị Cốc</button>
+          <button class="scene-pill" id="tab3" onclick="Game.jumpScene(3)">Cảnh 3: Thức tỉnh</button>
+        </div>
+        <button class="icon-btn" id="btnSound" onclick="Sound.toggle()">🔊 Âm thanh: Bật</button>
+        <button class="icon-btn" onclick="Game.toggleTeacherModal()">🎓 Gợi ý Sư phạm</button>
+      </div>
+    </header>
+
+    <!-- Interactive Canvas Stage -->
+    <main class="stage-frame" id="stageFrame">
+      <canvas id="world"></canvas>
+
+      <!-- Live HUD -->
+      <div class="stage-hud" id="stageHud">
+        <div class="hud-group">
+          <div class="hud-chip" id="hudSceneLabel">🌿 Cảnh 1/3 · Bờ cỏ nắng sớm</div>
+          <div class="hud-chip">
+            <span id="moodLabel">Độ kiêu căng</span>
+            <div class="meter-track">
+              <div class="meter-fill" id="moodBar" style="width: 35%; background: #e59838;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-chip">✨ Điểm Thấu Cảm: <strong id="scoreVal">0</strong></div>
+        </div>
+      </div>
+
+      <!-- Interactive Storybook Dock -->
+      <div class="interaction-dock">
+        <div class="storybook-card hidden" id="dockCard">
+          <div class="card-header-row">
+            <span class="speaker-tag" id="dockTag">Nghệ thuật miêu tả</span>
+            <span class="step-hint" id="dockHint">Nhấp chọn từ ngữ hoặc điểm sáng trên sân khấu</span>
+          </div>
+          <div class="literary-quote" id="dockQuote"></div>
+          <div class="choices-grid" id="dockChoices"></div>
+          <div id="dockFeedback"></div>
+        </div>
+      </div>
+
+      <!-- Intro Modal -->
+      <div class="modal-overlay" id="introModal">
+        <div class="modal-card">
+          <span class="modal-eyebrow">Trải nghiệm Văn học Tương tác · Lớp 6</span>
+          <h2>Bước vào thế giới đồng cỏ của Dế Mèn</h2>
+          <p>
+            Thay vì chỉ đọc trang sách tĩnh, em sẽ hóa thân vào không gian bờ cỏ rì rào nắng gió của nhà văn <strong>Tô Hoài</strong>, trực tiếp khám phá vẻ đẹp ngôn từ miêu tả, chứng kiến tai họa từ thói hung hăng xốc nổi và lắng nghe <em>bài học đường đời đầu tiên</em>.
+          </p>
+          <div class="feature-row">
+            <div class="feature-box">
+              <strong>1. Khắc họa Ngoại hình</strong>
+              <span>Ghép các từ láy, hình ảnh so sánh đắt giá lên cơ thể Dế Mèn & xem hiệu ứng đạp cỏ phanh phách.</span>
+            </div>
+            <div class="feature-box">
+              <strong>2. Nút thắt Bên Đầm Nước</strong>
+              <span>Giải mã tâm lý kiêu ngạo, gõ nhịp đồng dao trêu chị Cốc và quan sát mặt cắt hai chiếc hang.</span>
+            </div>
+            <div class="feature-box">
+              <strong>3. Đom đóm Thức tỉnh</strong>
+              <span>Chạm vào đom đóm ký ức trong đêm sương để thấu hiểu ngôi kể thứ nhất ("tôi") đầy ăn năn.</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+            <span style="font-size:12.5px; color:var(--ink-muted);">💡 Mẹo: Bật loa để nghe tiếng dế gáy, gió đồng cỏ và giai điệu tương tác.</span>
+            <button class="cta-btn gold" onclick="Game.start()">Bắt đầu hành trình →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End / Pedagogical Summary Modal -->
+      <div class="modal-overlay hidden" id="summaryModal">
+        <div class="modal-card">
+          <span class="modal-eyebrow">Hoàn thành xuất sắc · Sổ tay Ngữ Văn 6</span>
+          <h2>Huy hiệu: Người Đọc Thấu Cảm 🌟</h2>
+          <p id="summaryLead">
+            Qua một buổi chiều biến động trên bờ cỏ, em đã nắm vững trọn vẹn giá trị nội dung và nghệ thuật của văn bản <strong>Bài học đường đời đầu tiên</strong>.
+          </p>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <h4>1. Thể loại & Ngôi kể</h4>
+              <p><strong>Truyện đồng thoại</strong> kể theo <strong>ngôi thứ nhất</strong> (Dế Mèn xưng "tôi"), giúp lời tự thú về lỗi lầm trở nên chân thực, xúc động.</p>
+            </div>
+            <div class="summary-item">
+              <h4>2. Nghệ thuật Miêu tả</h4>
+              <p>Kết hợp <strong>từ láy giàu hình tượng</strong> (<em>mẫm bóng, hủn hoẳn, phanh phách</em>) và <strong>phép so sánh</strong> sinh động làm bật tính cách nhân vật.</p>
+            </div>
+            <div class="summary-item">
+              <h4>3. Chuyển biến Tâm lý</h4>
+              <p>Từ <em>kiêu căng, xốc nổi, coi thường bạn</em> → <em>khiếp sợ khi gây họa</em> → <em>bàng hoàng, ân hận sâu sắc</em> trước sự ra đi của Dế Choắt.</p>
+            </div>
+            <div class="summary-item">
+              <h4>4. Bài học Nhân sinh</h4>
+              <p>Sống khiêm tốn, biết suy nghĩ trước khi hành động và biết yêu thương, cảm thông với những người yếu thế quanh mình.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+            <button class="cta-btn" onclick="Game.closeSummaryAndExplore()">Ngắm cảnh đêm đom đóm</button>
+            <button class="cta-btn gold" onclick="Game.restart()">Chơi lại từ đầu ↻</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Guide Modal -->
+      <div class="modal-overlay hidden" id="teacherModal">
+        <div class="modal-card">
+          <span class="modal-eyebrow">Dành cho Giáo viên Ngữ văn THCS</span>
+          <h2>Kịch bản tổ chức trên lớp (5 – 10 phút)</h2>
+          <p>Học liệu được thiết kế bám sát Yêu cầu cần đạt Chương trình GDPT 2018 (Ngữ văn 6 — Bài mở đầu về Truyện đồng thoại):</p>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <h4>Hoạt động Khởi động / Hình thành kiến thức (3 phút)</h4>
+              <p>Mời 1–2 học sinh lên bảng tương tác ở <strong>Cảnh 1</strong>: Chọn từ ngữ Tô Hoài dùng để miêu tả Dế Mèn. Cả lớp quan sát chuyển động "đạp phanh phách" để cảm nhận sức gợi của từ láy.</p>
+            </div>
+            <div class="summary-item">
+              <h4>Phân tích Nút thắt & Đối lập (3 phút)</h4>
+              <p>Chuyển sang <strong>Cảnh 2</strong>: Mặt cắt lòng đất trực quan hóa sự đối lập giữa <em>hang sâu nhiều ngách</em> của Dế Mèn và <em>hang nông sát mặt đất</em> của Dế Choắt.</p>
+            </div>
+            <div class="summary-item">
+              <h4>Khái quát Ngôi kể & Chủ đề (3 phút)</h4>
+              <p>Ở <strong>Cảnh 3</strong>: Học sinh chạm bắt 3 đom đóm sáng để thảo luận nhóm đôi về tác dụng của ngôi kể thứ nhất và thông điệp của lời dặn cuối cùng.</p>
+            </div>
+            <div class="summary-item">
+              <h4>Điều hướng linh hoạt</h4>
+              <p>Giáo viên có thể bấm trực tiếp 3 nút <strong>Cảnh 1 / Cảnh 2 / Cảnh 3</strong> trên thanh công cụ bất cứ lúc nào để minh họa đúng đoạn văn đang giảng.</p>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <button class="cta-btn" onclick="Game.toggleTeacherModal()">Đóng hướng dẫn</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Pedagogical Highlights -->
+    <section class="pedagogy-strip">
+      <div class="ped-card">
+        <h3>🎯 Mục tiêu Năng lực Văn học</h3>
+        <p>Nhận biết đặc điểm <strong>truyện đồng thoại</strong> (nhân cách hóa loài vật), ngôi kể thứ nhất và phân tích tác dụng của từ láy, phép so sánh.</p>
+      </div>
+      <div class="ped-card">
+        <h3>🎨 Trực quan hóa Đa giác quan</h3>
+        <p>Bối cảnh đồng cỏ 3 lớp chiều sâu, ánh sáng chuyển đổi theo mạch cảm xúc (Nắng vàng kiêu hãnh → Hoàng hôn kịch tính → Đêm trăng lắng đọng).</p>
+      </div>
+      <div class="ped-card">
+        <h3>💡 Tương tác Kiến tạo</h3>
+        <p>Học sinh không trả lời trắc nghiệm khô khan mà tự tay ghép ngôn từ lên nhân vật, gõ nhịp đồng dao và chạm mở đom đóm ký ức.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. PROCEDURAL WEB AUDIO ENGINE (100% Offline, Gentle Nature & UI Sounds)
+     * ========================================================================= */
+    const Sound = (() => {
+      let ctx = null;
+      let enabled = true;
+      let ambientTimer = null;
+
+      function init() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        const btn = document.getElementById('btnSound');
+        btn.textContent = enabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+        if (enabled) { init(); playNote(523.25, 0.12, 'sine', 0.08); }
+      }
+
+      function playNote(freq, dur = 0.25, type = 'sine', vol = 0.1, slideTo = null) {
+        if (!enabled || !ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function chirp() {
+        if (!enabled || !ctx) return;
+        // Realistic dual-pulse cricket chirp
+        [0, 0.045, 0.09].forEach(offset => {
+          setTimeout(() => playNote(4100, 0.032, 'sine', 0.025, 3800), offset * 1000);
+        });
+      }
+
+      function successChord() {
+        init();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playNote(f, 0.36, 'triangle', 0.08), i * 65);
+        });
+      }
+
+      function kickGrass() {
+        init();
+        playNote(180, 0.18, 'triangle', 0.14, 65);
+        setTimeout(() => chirp(), 90);
+      }
+
+      function wrongBuzz() {
+        init();
+        playNote(210, 0.22, 'sawtooth', 0.05, 155);
+      }
+
+      function dramaticAlert() {
+        init();
+        playNote(146.83, 0.65, 'triangle', 0.15, 98.0);
+        setTimeout(() => playNote(220, 0.45, 'sine', 0.09, 130.8), 140);
+      }
+
+      function gentleHarp(step = 0) {
+        init();
+        const scale = [392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
+        const f = scale[step % scale.length];
+        playNote(f, 0.75, 'sine', 0.09);
+        setTimeout(() => playNote(f * 1.5, 0.6, 'triangle', 0.04), 90);
+      }
+
+      function startAmbient() {
+        if (ambientTimer) clearInterval(ambientTimer);
+        ambientTimer = setInterval(() => {
+          if (enabled && ctx && Math.random() < 0.48) chirp();
+        }, 2800);
+      }
+
+      return { init, toggle, chirp, successChord, kickGrass, wrongBuzz, dramaticAlert, gentleHarp, startAmbient };
+    })();
+
+    /* =========================================================================
+     * 2. VISUAL WORLD & 2.5D PARALLAX CANVAS ENGINE
+     * ========================================================================= */
+    const cv = document.getElementById('world');
+    const cx = cv.getContext('2d');
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        this.moveTo(x + rad, y);
+        this.arcTo(x + w, y, x + w, y + h, rad);
+        this.arcTo(x + w, y + h, x, y + h, rad);
+        this.arcTo(x, y + h, x, y, rad);
+        this.arcTo(x, y, x + w, y, rad);
+        this.closePath();
+      };
+    }
+    const W = 1000, H = 562; // Logical 16:9 canvas coordinates
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Helper math
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function lerpHex(h1, h2, t) {
+      const c1 = hexToRgb(h1), c2 = hexToRgb(h2);
+      const r = Math.round(lerp(c1[0], c2[0], t));
+      const g = Math.round(lerp(c1[1], c2[1], t));
+      const b = Math.round(lerp(c1[2], c2[2], t));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    // Palette themes per scene
+    const THEMES = {
+      1: { skyTop: '#7dc4a4', skyMid: '#cde7b5', skyBot: '#f8dfa1', hillFar: '#5a9a78', hillNear: '#2e6b4e', ground: '#1f4f38', sunY: 115, nightAlpha: 0 },
+      2: { skyTop: '#35496b', skyMid: '#9e5d63', skyBot: '#eb9c5c', hillFar: '#394c5c', hillNear: '#273c3c', ground: '#24332c', sunY: 235, nightAlpha: 0.18 },
+      3: { skyTop: '#0d1b2a', skyMid: '#1b334b', skyBot: '#294c60', hillFar: '#142834', hillNear: '#102229', ground: '#0b191e', sunY: 95, nightAlpha: 0.78 }
+    };
+
+    const World = {
+      t: 0,
+      mouseX: W / 2,
+      mouseY: H / 2,
+      targetScene: 1,
+      themeBlend: { ...THEMES[1] },
+      curColors: { ...THEMES[1] },
+      shake: 0,
+      undergroundView: 0,
+      undergroundAlpha: 0,
+      activePartHighlight: 'legs',
+      grass: [],
+      particles: [],
+      fireflies: [],
+      ripples: [],
+      hotspots: [],
+      // Character states
+      deMen: { x: 560, y: 392, kickTimer: 0, upgraded: { legs: false, wings: false, head: false, kick: false }, burrowDepth: 0, burrowRender: 0, mood: 'proud' },
+      deChoat: { x: 805, y: 405, visible: true, shiver: 0 },
+      chiCoc: { x: 185, y: 355, visible: false, alert: 0, swoop: 0 }
+    };
+
+    // Populate lush grass blades
+    for (let i = 0; i < 135; i++) {
+      const layer = i < 45 ? 0 : (i < 95 ? 1 : 2); // 0=back, 1=mid, 2=front
+      World.grass.push({
+        x: Math.random() * (W + 80) - 40,
+        h: [48, 72, 95][layer] * (0.75 + Math.random() * 0.5),
+        w: [3.2, 4.5, 6][layer],
+        layer,
+        phase: Math.random() * Math.PI * 2,
+        tilt: (Math.random() - 0.5) * 18,
+        bend: 0
+      });
+    }
+
+    // Populate glowing fireflies (used especially in Scene 3, subtle pollen in Scene 1)
+    for (let i = 0; i < 32; i++) {
+      World.fireflies.push({
+        x: 80 + Math.random() * (W - 160),
+        y: 90 + Math.random() * 310,
+        r: 2 + Math.random() * 2.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 0.7
+      });
+    }
+
+    function spawnBurst(x, y, color = '#f6c467', count = 22) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const spd = 60 + Math.random() * 160;
+        World.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 40,
+          life: 0.7 + Math.random() * 0.5,
+          maxLife: 1.1,
+          size: 3 + Math.random() * 4,
+          color
+        });
+      }
+    }
+
+    /* ---------------- Character & Environment Drawing ---------------- */
+    function drawSkyAndHills() {
+      const target = THEMES[World.targetScene];
+      const k = 0.04;
+      World.curColors.skyTop = lerpHex(rgbToHex(World.curColors.skyTop), target.skyTop, k);
+      World.curColors.skyMid = lerpHex(rgbToHex(World.curColors.skyMid), target.skyMid, k);
+      World.curColors.skyBot = lerpHex(rgbToHex(World.curColors.skyBot), target.skyBot, k);
+      World.curColors.hillFar = lerpHex(rgbToHex(World.curColors.hillFar), target.hillFar, k);
+      World.curColors.hillNear = lerpHex(rgbToHex(World.curColors.hillNear), target.hillNear, k);
+      World.curColors.ground = lerpHex(rgbToHex(World.curColors.ground), target.ground, k);
+      World.curColors.sunY = lerp(World.curColors.sunY, target.sunY, k);
+      World.curColors.nightAlpha = lerp(World.curColors.nightAlpha, target.nightAlpha, k);
+
+      const g = cx.createLinearGradient(0, 0, 0, H * 0.78);
+      g.addColorStop(0, World.curColors.skyTop);
+      g.addColorStop(0.55, World.curColors.skyMid);
+      g.addColorStop(1, World.curColors.skyBot);
+      cx.fillStyle = g;
+      cx.fillRect(0, 0, W, H);
+
+      // Sun or Moon
+      const orbX = World.targetScene === 3 ? 780 : 210;
+      const orbY = World.curColors.sunY;
+      const rad = cx.createRadialGradient(orbX, orbY, 8, orbX, orbY, World.targetScene === 3 ? 110 : 165);
+      if (World.targetScene === 3) {
+        rad.addColorStop(0, 'rgba(240, 248, 255, 0.95)');
+        rad.addColorStop(0.25, 'rgba(186, 220, 255, 0.35)');
+        rad.addColorStop(1, 'rgba(186, 220, 255, 0)');
+      } else {
+        rad.addColorStop(0, 'rgba(255, 250, 220, 0.95)');
+        rad.addColorStop(0.3, 'rgba(255, 214, 128, 0.42)');
+        rad.addColorStop(1, 'rgba(255, 200, 100, 0)');
+      }
+      cx.fillStyle = rad;
+      cx.beginPath(); cx.arc(orbX, orbY, 165, 0, Math.PI * 2); cx.fill();
+
+      // Stars in night scene
+      if (World.curColors.nightAlpha > 0.25) {
+        cx.fillStyle = `rgba(255,255,255,${(World.curColors.nightAlpha - 0.2) * 0.8})`;
+        for (let i = 0; i < 28; i++) {
+          const sx = (i * 137) % W;
+          const sy = 24 + ((i * 79) % 170);
+          const tw = 0.8 + Math.sin(World.t * 2.5 + i) * 0.6;
+          cx.beginPath(); cx.arc(sx, sy, tw, 0, Math.PI * 2); cx.fill();
+        }
+      }
+
+      const px = (World.mouseX - W / 2) * 0.015;
+
+      // Far rolling meadow hills
+      cx.fillStyle = World.curColors.hillFar;
+      cx.beginPath();
+      cx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 40) {
+        const y = 315 + Math.sin((x + px * 0.6) * 0.006) * 34 + Math.cos(x * 0.013) * 14;
+        cx.lineTo(x, y);
+      }
+      cx.lineTo(W, H); cx.closePath(); cx.fill();
+
+      // Near meadow hill
+      cx.fillStyle = World.curColors.hillNear;
+      cx.beginPath();
+      cx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 32) {
+        const y = 365 + Math.sin((x + 120 + px * 1.2) * 0.0075) * 22;
+        cx.lineTo(x, y);
+      }
+      cx.lineTo(W, H); cx.closePath(); cx.fill();
+
+      // Pond on left side (prominent in Scene 2, gentle stream in 1 & 3)
+      const pondGrad = cx.createLinearGradient(0, 365, 0, 460);
+      pondGrad.addColorStop(0, World.targetScene === 2 ? 'rgba(84, 132, 168, 0.82)' : 'rgba(66, 130, 138, 0.55)');
+      pondGrad.addColorStop(1, 'rgba(22, 52, 66, 0.88)');
+      cx.fillStyle = pondGrad;
+      cx.beginPath();
+      cx.ellipse(145, 412, 235, 38, 0, 0, Math.PI * 2);
+      cx.fill();
+
+      // Water shimmer ripples
+      cx.strokeStyle = 'rgba(255,255,255,0.25)';
+      cx.lineWidth = 1.4;
+      for (let r = 0; r < 4; r++) {
+        const rx = 70 + r * 55 + Math.sin(World.t * 1.4 + r) * 12;
+        const ry = 402 + (r % 2) * 14;
+        cx.beginPath();
+        cx.moveTo(rx - 22, ry);
+        cx.lineTo(rx + 22, ry);
+        cx.stroke();
+      }
+
+      // Main foreground soil/meadow bank
+      cx.fillStyle = World.curColors.ground;
+      cx.beginPath();
+      cx.moveTo(0, 438);
+      cx.quadraticCurveTo(320, 392, 620, 404);
+      cx.quadraticCurveTo(840, 412, W, 396);
+      cx.lineTo(W, H);
+      cx.lineTo(0, H);
+      cx.closePath();
+      cx.fill();
+    }
+
+    function rgbToHex(c) {
+      if (c.startsWith('#')) return c;
+      const m = c.match(/\d+/g);
+      if (!m) return '#2e6b4e';
+      return '#' + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join('');
+    }
+
+    function drawGrassLayer(layerIdx) {
+      const yBase = [382, 412, 445][layerIdx];
+      const alpha = [0.55, 0.8, 0.95][layerIdx];
+      const baseCol = World.targetScene === 3
+        ? `rgba(28, 72, 68, ${alpha})`
+        : (World.targetScene === 2 ? `rgba(58, 92, 58, ${alpha})` : `rgba(48, 128, 74, ${alpha})`);
+
+      cx.strokeStyle = baseCol;
+      cx.lineCap = 'round';
+
+      for (const b of World.grass) {
+        if (b.layer !== layerIdx) continue;
+        // Skip pond region for mid/front grass
+        if (b.x < 290 && layerIdx === 1) continue;
+
+        b.bend *= 0.9;
+        const sway = Math.sin(World.t * 2.1 + b.phase + b.x * 0.01) * 9 + b.tilt + b.bend;
+        cx.lineWidth = b.w;
+        cx.beginPath();
+        cx.moveTo(b.x, yBase);
+        cx.quadraticCurveTo(b.x + sway * 0.4, yBase - b.h * 0.55, b.x + sway, yBase - b.h);
+        cx.stroke();
+      }
+    }
+
+    /* ---------------- Underground Burrow Cross-Section (Scene 2 Climax) ---------------- */
+    function drawUndergroundCrossSection(alpha) {
+      if (alpha <= 0.02) return;
+      cx.save();
+      cx.globalAlpha = alpha;
+
+      // Rich earthen soil cross-section
+      const soilG = cx.createLinearGradient(0, 402, 0, H);
+      soilG.addColorStop(0, '#3b281c');
+      soilG.addColorStop(1, '#1d120c');
+      cx.fillStyle = soilG;
+      cx.fillRect(320, 405, W - 320, H - 405);
+
+      // Dế Mèn's Deep Multi-Chamber Burrow ("đào sâu rồi khoét ra nhiều ngách")
+      cx.fillStyle = '#120b07';
+      cx.strokeStyle = 'rgba(246, 196, 103, 0.45)';
+      cx.lineWidth = 2;
+      cx.beginPath();
+      cx.roundRect(455, 408, 210, 128, 26);
+      cx.fill(); cx.stroke();
+
+      // Escape side tunnel
+      cx.beginPath();
+      cx.roundRect(380, 472, 95, 48, 20);
+      cx.fill(); cx.stroke();
+
+      cx.fillStyle = '#f6c467';
+      cx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      cx.textAlign = 'center';
+      cx.fillText('Hang Dế Mèn: Đào sâu, nhiều ngách an toàn', 545, 548);
+
+      // Dế Choắt's Shallow Burrow ("chỉ khoét một cái tổ nông sát mặt đất")
+      cx.fillStyle = '#1a100b';
+      cx.strokeStyle = 'rgba(229, 115, 95, 0.65)';
+      cx.beginPath();
+      cx.roundRect(745, 408, 130, 52, 18);
+      cx.fill(); cx.stroke();
+
+      cx.fillStyle = '#f29b8e';
+      cx.fillText('Tổ Dế Choắt: Nông sát mặt đất!', 810, 478);
+
+      cx.restore();
+    }
+
+    /* ---------------- Custom Expressive Characters ---------------- */
+    function drawDeMen() {
+      const dm = World.deMen;
+      dm.burrowRender = lerp(dm.burrowRender, dm.burrowDepth, 0.08);
+      const sinkY = dm.burrowRender * 78;
+      const x = dm.x - dm.burrowRender * 35;
+      const y = dm.y + sinkY;
+      const breath = Math.sin(World.t * 3.4) * 2.2;
+      const kick = dm.kickTimer > 0 ? Math.sin(dm.kickTimer * 28) * 18 : 0;
+
+      cx.save();
+      cx.translate(x, y + breath);
+
+      // Soft ground shadow
+      if (dm.burrowDepth < 0.3) {
+        cx.fillStyle = 'rgba(0,0,0,0.28)';
+        cx.beginPath();
+        cx.ellipse(0, 26 - breath, 54, 11, 0, 0, Math.PI * 2);
+        cx.fill();
+      }
+
+      // Aura glow when fully upgraded in Scene 1
+      const upCount = Object.values(dm.upgraded).filter(Boolean).length;
+      if (upCount > 0 && World.targetScene === 1) {
+        const aura = cx.createRadialGradient(0, -10, 10, 0, -10, 82);
+        aura.addColorStop(0, `rgba(246, 196, 103, ${0.08 * upCount})`);
+        aura.addColorStop(1, 'rgba(246, 196, 103, 0)');
+        cx.fillStyle = aura;
+        cx.beginPath(); cx.arc(0, -10, 82, 0, Math.PI * 2); cx.fill();
+      }
+
+      // Hind Muscular Leg (Back)
+      cx.strokeStyle = dm.upgraded.legs ? '#b86b19' : '#8c5319';
+      cx.lineWidth = dm.upgraded.legs ? 9 : 7;
+      cx.lineCap = 'round';
+      cx.lineJoin = 'round';
+      cx.beginPath();
+      cx.moveTo(10, 4);
+      cx.lineTo(38 + kick * 0.6, -24 - Math.abs(kick) * 0.4);
+      cx.lineTo(62 + kick * 1.4, 22 - Math.abs(kick) * 0.5);
+      cx.stroke();
+
+      // Thorax & Abdomen
+      const bodyGrad = cx.createLinearGradient(-42, -22, 42, 20);
+      bodyGrad.addColorStop(0, dm.upgraded.wings ? '#d98a2b' : '#a96b24');
+      bodyGrad.addColorStop(1, '#5e3710');
+      cx.fillStyle = bodyGrad;
+      cx.beginPath();
+      cx.ellipse(8, 2, 44, 18, -0.08, 0, Math.PI * 2);
+      cx.fill();
+
+      // Glossy Wings ("áo dài kín xuống tận chấm đuôi")
+      const wingLen = dm.upgraded.wings ? 56 : 36;
+      const wingGrad = cx.createLinearGradient(-15, -18, 45, 12);
+      wingGrad.addColorStop(0, dm.upgraded.wings ? '#f3b354' : '#be8238');
+      wingGrad.addColorStop(1, dm.upgraded.wings ? '#995814' : '#7a4916');
+      cx.fillStyle = wingGrad;
+      cx.beginPath();
+      cx.moveTo(-18, -12);
+      cx.quadraticCurveTo(18, -24, -18 + wingLen + 18, 4);
+      cx.quadraticCurveTo(12, 12, -18, 4);
+      cx.closePath();
+      cx.fill();
+
+      // Wing sheen highlight
+      if (dm.upgraded.wings) {
+        cx.strokeStyle = 'rgba(255, 248, 220, 0.65)';
+        cx.lineWidth = 2;
+        cx.beginPath();
+        cx.moveTo(-10, -10);
+        cx.quadraticCurveTo(16, -16, 36, 0);
+        cx.stroke();
+      }
+
+      // Hind Muscular Leg (Front with sharp claws "vuốt nhọn hoắt")
+      cx.strokeStyle = dm.upgraded.legs ? '#df8d2a' : '#9c5f1e';
+      cx.lineWidth = dm.upgraded.legs ? 10.5 : 7.5;
+      cx.beginPath();
+      cx.moveTo(4, 6);
+      cx.lineTo(30 + kick * 0.8, -22 - Math.abs(kick) * 0.5);
+      cx.lineTo(52 + kick * 1.6, 24 - Math.abs(kick) * 0.6);
+      cx.stroke();
+
+      // Spikes on leg ("cái vuốt ở khoeo chân nhọn hoắt")
+      if (dm.upgraded.legs) {
+        cx.strokeStyle = '#fff2cc';
+        cx.lineWidth = 2.2;
+        for (let s = 0; s < 3; s++) {
+          const sx = 37 + s * 5 + kick * 1.1;
+          const sy = -6 + s * 9;
+          cx.beginPath();
+          cx.moveTo(sx, sy);
+          cx.lineTo(sx + 7, sy - 3);
+          cx.stroke();
+        }
+      }
+
+      // Front walking legs
+      cx.strokeStyle = '#734212';
+      cx.lineWidth = 4.5;
+      cx.beginPath();
+      cx.moveTo(-22, 10); cx.lineTo(-34, 25);
+      cx.moveTo(-8, 12); cx.lineTo(-12, 26);
+      cx.stroke();
+
+      // Sculpted Head ("Đầu to ra và nổi từng tảng, rất bướng")
+      const headScale = dm.upgraded.head ? 1.14 : 1.0;
+      const headTilt = World.targetScene === 3 ? -0.22 : 0.06; // Bowed head in remorse in Scene 3
+      cx.save();
+      cx.translate(-34, -6);
+      cx.rotate(headTilt);
+      cx.scale(headScale, headScale);
+
+      cx.fillStyle = dm.upgraded.head ? '#c9781e' : '#995c1b';
+      cx.beginPath();
+      cx.arc(0, 0, 17, 0, Math.PI * 2);
+      cx.fill();
+
+      // Brow ridge ("nổi từng tảng")
+      if (dm.upgraded.head) {
+        cx.fillStyle = '#e89d3c';
+        cx.beginPath();
+        cx.arc(-3, -7, 9, Math.PI * 0.9, Math.PI * 2.1);
+        cx.fill();
+      }
+
+      // Eye expression
+      cx.fillStyle = '#fffdf7';
+      cx.beginPath(); cx.arc(-6, -2, 5.2, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#1d1610';
+      cx.beginPath(); cx.arc(-7, -2, 2.7, 0, Math.PI * 2); cx.fill();
+
+      // Eyebrow / Tear for Scene 3
+      if (World.targetScene === 3) {
+        cx.strokeStyle = '#3d2208';
+        cx.lineWidth = 2;
+        cx.beginPath(); cx.moveTo(-12, -7); cx.lineTo(-2, -9); cx.stroke();
+        // Glistening tear drop
+        cx.fillStyle = '#9be2ff';
+        cx.beginPath(); cx.arc(-8, 4, 2.3, 0, Math.PI * 2); cx.fill();
+      } else if (dm.mood === 'panicked') {
+        cx.strokeStyle = '#3d2208';
+        cx.lineWidth = 2;
+        cx.beginPath(); cx.arc(-6, -2, 6.5, 0, Math.PI * 2); cx.stroke();
+      } else {
+        // Proud confident brow
+        cx.strokeStyle = '#4a2908';
+        cx.lineWidth = 2.2;
+        cx.beginPath(); cx.moveTo(-11, -9); cx.lineTo(-2, -6); cx.stroke();
+      }
+
+      // Sweeping Antennae ("hai sợi râu dài uốn cong một vẻ rất đỗi hùng dũng")
+      const antLen = dm.upgraded.head ? 62 : 38;
+      const antWave = Math.sin(World.t * 3.2) * 6;
+      cx.strokeStyle = dm.upgraded.head ? '#ffd27d' : '#cfa05a';
+      cx.lineWidth = dm.upgraded.head ? 2.6 : 1.8;
+      cx.beginPath();
+      cx.moveTo(-8, -12);
+      cx.quadraticCurveTo(-28, -42 + antWave, -8 + antLen * 0.4, -46 - antWave);
+      cx.moveTo(-4, -13);
+      cx.quadraticCurveTo(-38, -34 - antWave, -18 - antLen * 0.65, -28 + antWave);
+      cx.stroke();
+
+      cx.restore(); // end head
+
+      // Nameplate
+      cx.fillStyle = 'rgba(18, 30, 26, 0.75)';
+      cx.beginPath(); cx.roundRect(-38, -54, 76, 22, 11); cx.fill();
+      cx.fillStyle = '#fef8e8';
+      cx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      cx.textAlign = 'center';
+      cx.fillText('Dế Mèn ("tôi")', 0, -39);
+
+      // Pulsing focus ring on target body part in Scene 1
+      if (World.targetScene === 1 && World.activePartHighlight) {
+        const partCoords = { legs: [42, -2], wings: [10, -8], head: [-38, -12], kick: [58, 22] };
+        const pt = partCoords[World.activePartHighlight];
+        if (pt) {
+          const pr = 15 + Math.sin(World.t * 5) * 4;
+          cx.strokeStyle = 'rgba(255, 232, 130, 0.9)';
+          cx.lineWidth = 2.2;
+          cx.setLineDash([4, 4]);
+          cx.beginPath(); cx.arc(pt[0], pt[1], pr, 0, Math.PI * 2); cx.stroke();
+          cx.setLineDash([]);
+        }
+      }
+
+      cx.restore();
+    }
+
+    function drawDeChoat() {
+      if (World.targetScene === 3) {
+        // In Scene 3: Tender green grass mound with glowing dew ("nấm mộ cỏ non")
+        const mx = 795, my = 408;
+        cx.save();
+        cx.translate(mx, my);
+
+        const glow = cx.createRadialGradient(0, -18, 4, 0, -18, 72);
+        glow.addColorStop(0, 'rgba(152, 245, 200, 0.35)');
+        glow.addColorStop(1, 'rgba(152, 245, 200, 0)');
+        cx.fillStyle = glow;
+        cx.beginPath(); cx.arc(0, -18, 72, 0, Math.PI * 2); cx.fill();
+
+        cx.fillStyle = '#24453e';
+        cx.beginPath();
+        cx.ellipse(0, 8, 52, 18, 0, Math.PI, Math.PI * 2);
+        cx.fill();
+
+        // Young green sprout swaying gently
+        const sw = Math.sin(World.t * 1.8) * 3;
+        cx.strokeStyle = '#7ce8a8';
+        cx.lineWidth = 3;
+        cx.beginPath();
+        cx.moveTo(0, -6);
+        cx.quadraticCurveTo(sw, -24, sw * 1.5, -36);
+        cx.stroke();
+
+        cx.fillStyle = '#9ef5be';
+        cx.beginPath();
+        cx.ellipse(sw * 1.5 - 7, -34, 8, 4, -0.5, 0, Math.PI * 2);
+        cx.ellipse(sw * 1.5 + 7, -36, 8, 4, 0.5, 0, Math.PI * 2);
+        cx.fill();
+
+        cx.fillStyle = 'rgba(15, 28, 36, 0.8)';
+        cx.beginPath(); cx.roundRect(-64, 16, 128, 22, 11); cx.fill();
+        cx.fillStyle = '#b9f3d2';
+        cx.font = '600 11.5px -apple-system, sans-serif';
+        cx.textAlign = 'center';
+        cx.fillText('Nấm mộ cỏ non Dế Choắt', 0, 31);
+        cx.restore();
+        return;
+      }
+
+      if (!World.deChoat.visible) return;
+      const dc = World.deChoat;
+      const shiv = dc.shiver > 0 ? (Math.random() - 0.5) * 4 : Math.sin(World.t * 2.5) * 1.2;
+
+      cx.save();
+      cx.translate(dc.x + shiv, dc.y + (World.undergroundView * 22));
+
+      // Frail slim body ("gầy gò và dài lêu nghêu", "cánh ngắn hủn hoẳn")
+      cx.fillStyle = 'rgba(0,0,0,0.2)';
+      cx.beginPath(); cx.ellipse(0, 18, 34, 7, 0, 0, Math.PI * 2); cx.fill();
+
+      // Thin hind leg
+      cx.strokeStyle = '#8b8f52';
+      cx.lineWidth = 4.2;
+      cx.beginPath();
+      cx.moveTo(6, 4); cx.lineTo(24, -14); cx.lineTo(38, 16);
+      cx.stroke();
+
+      // Pale slender abdomen
+      cx.fillStyle = '#9ca160';
+      cx.beginPath();
+      cx.ellipse(6, 3, 30, 10, 0.08, 0, Math.PI * 2);
+      cx.fill();
+
+      // Very short stubby wings ("cánh chỉ ngắn củn đến giữa lưng")
+      cx.fillStyle = '#b8bc7a';
+      cx.beginPath();
+      cx.ellipse(-4, -2, 14, 6, -0.1, 0, Math.PI * 2);
+      cx.fill();
+
+      // Gentle small head + droopy short antennae ("râu cụt có một mẩu")
+      cx.fillStyle = '#8d9254';
+      cx.beginPath(); cx.arc(-22, 0, 11.5, 0, Math.PI * 2); cx.fill();
+
+      cx.fillStyle = '#fff';
+      cx.beginPath(); cx.arc(-25, -2, 4, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#222';
+      cx.beginPath(); cx.arc(-26, -2, 2, 0, Math.PI * 2); cx.fill();
+
+      // Stubby antennae
+      cx.strokeStyle = '#c4c987';
+      cx.lineWidth = 1.5;
+      cx.beginPath();
+      cx.moveTo(-26, -9); cx.lineTo(-36, -15);
+      cx.moveTo(-23, -10); cx.lineTo(-30, -18);
+      cx.stroke();
+
+      cx.fillStyle = 'rgba(18, 30, 26, 0.72)';
+      cx.beginPath(); cx.roundRect(-34, -40, 68, 20, 10); cx.fill();
+      cx.fillStyle = '#e7ecc2';
+      cx.font = '600 11.5px -apple-system, sans-serif';
+      cx.textAlign = 'center';
+      cx.fillText('Dế Choắt', 0, -26);
+
+      cx.restore();
+    }
+
+    function drawChiCoc() {
+      if (World.targetScene !== 2) return;
+      const cc = World.chiCoc;
+      const bob = Math.sin(World.t * 2.2) * 3;
+      const swoopX = lerp(cc.x, 775, cc.swoop);
+      const swoopY = lerp(cc.y, 355, cc.swoop) - Math.sin(cc.swoop * Math.PI) * 115;
+
+      cx.save();
+      cx.translate(swoopX, swoopY + bob);
+
+      // Water reflection
+      if (cc.swoop < 0.1) {
+        cx.fillStyle = 'rgba(255,255,255,0.14)';
+        cx.beginPath(); cx.ellipse(0, 42, 45, 9, 0, 0, Math.PI * 2); cx.fill();
+      }
+
+      // Long wading legs
+      cx.strokeStyle = '#d98a2b';
+      cx.lineWidth = 4;
+      cx.beginPath();
+      cx.moveTo(-6, 12); cx.lineTo(-10, 42);
+      cx.moveTo(8, 12); cx.lineTo(12, 42);
+      cx.stroke();
+
+      // Plump feathered body ("Chị Cốc béo xù")
+      cx.fillStyle = '#e6ecf0';
+      cx.beginPath();
+      cx.ellipse(0, 0, 40, 24, -0.12, 0, Math.PI * 2);
+      cx.fill();
+
+      // Wing spread when angry/swooping
+      const wingLift = cc.alert > 0 || cc.swoop > 0 ? -28 - Math.sin(World.t * 18) * 16 : 0;
+      cx.fillStyle = '#cad5de';
+      cx.beginPath();
+      cx.moveTo(-18, -6);
+      cx.quadraticCurveTo(10, -24 + wingLift, 38, 6 + wingLift * 0.4);
+      cx.quadraticCurveTo(8, 14, -18, 6);
+      cx.closePath();
+      cx.fill();
+
+      // Graceful long S-neck & Head
+      cx.strokeStyle = '#edf2f5';
+      cx.lineWidth = 13;
+      cx.lineCap = 'round';
+      cx.beginPath();
+      cx.moveTo(24, -10);
+      cx.quadraticCurveTo(42, -38, 30, -64);
+      cx.stroke();
+
+      // Head
+      cx.fillStyle = '#edf2f5';
+      cx.beginPath(); cx.arc(32, -66, 12, 0, Math.PI * 2); cx.fill();
+
+      // Sharp pointed beak ("mỏ Cốc như cái dùi sắt")
+      cx.fillStyle = '#e08b26';
+      cx.beginPath();
+      cx.moveTo(41, -70);
+      cx.lineTo(74, -63);
+      cx.lineTo(41, -61);
+      cx.closePath();
+      cx.fill();
+
+      // Glaring Eye ("trợn tròn mắt")
+      cx.fillStyle = cc.alert > 0 ? '#d93829' : '#1e242b';
+      cx.beginPath();
+      cx.arc(36, -68, cc.alert > 0 ? 4.2 : 2.8, 0, Math.PI * 2);
+      cx.fill();
+
+      cx.fillStyle = 'rgba(18, 30, 26, 0.75)';
+      cx.beginPath(); cx.roundRect(-2, -104, 68, 20, 10); cx.fill();
+      cx.fillStyle = '#fff';
+      cx.font = '700 11.5px -apple-system, sans-serif';
+      cx.textAlign = 'center';
+      cx.fillText('Chị Cốc', 32, -90);
+
+      cx.restore();
+    }
+
+    function drawFirefliesAndParticles(dt) {
+      // Scene 1 warm pollen OR Scene 3 glowing memory fireflies
+      for (let i = 0; i < World.fireflies.length; i++) {
+        const f = World.fireflies[i];
+        f.x += Math.sin(World.t * f.speed + f.phase) * 0.35;
+        f.y += Math.cos(World.t * f.speed * 0.8 + f.phase) * 0.25;
+
+        if (World.targetScene === 3) {
+          const pulse = 0.55 + Math.sin(World.t * 3 + f.phase) * 0.45;
+          const g = cx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.r * 6);
+          g.addColorStop(0, `rgba(255, 230, 130, ${0.9 * pulse})`);
+          g.addColorStop(1, 'rgba(255, 210, 90, 0)');
+          cx.fillStyle = g;
+          cx.beginPath(); cx.arc(f.x, f.y, f.r * 6, 0, Math.PI * 2); cx.fill();
+        } else if (World.targetScene === 1 && i < 16) {
+          cx.fillStyle = 'rgba(255, 250, 220, 0.45)';
+          cx.beginPath(); cx.arc(f.x, f.y, f.r * 0.7, 0, Math.PI * 2); cx.fill();
+        }
+      }
+
+      // Interactive Hotspots on Canvas (e.g. Memory Fireflies in Scene 3)
+      for (const hs of World.hotspots) {
+        if (hs.done) continue;
+        const bobY = hs.y + Math.sin(World.t * 3.2 + hs.id) * 6;
+        hs.renderY = bobY;
+
+        const glow = cx.createRadialGradient(hs.x, bobY, 3, hs.x, bobY, 36);
+        glow.addColorStop(0, 'rgba(255, 232, 135, 0.95)');
+        glow.addColorStop(0.45, 'rgba(246, 196, 103, 0.42)');
+        glow.addColorStop(1, 'rgba(246, 196, 103, 0)');
+        cx.fillStyle = glow;
+        cx.beginPath(); cx.arc(hs.x, bobY, 36, 0, Math.PI * 2); cx.fill();
+
+        cx.fillStyle = '#fff9db';
+        cx.strokeStyle = '#d98a2b';
+        cx.lineWidth = 2;
+        cx.beginPath(); cx.arc(hs.x, bobY, 11, 0, Math.PI * 2); cx.fill(); cx.stroke();
+
+        // Label pill
+        cx.fillStyle = 'rgba(15, 28, 36, 0.85)';
+        cx.beginPath(); cx.roundRect(hs.x - 68, bobY + 16, 136, 22, 11); cx.fill();
+        cx.fillStyle = '#ffe596';
+        cx.font = '600 11.5px -apple-system, sans-serif';
+        cx.textAlign = 'center';
+        cx.fillText(hs.label, hs.x, bobY + 31);
+      }
+
+      // Burst particles
+      for (let i = World.particles.length - 1; i >= 0; i--) {
+        const p = World.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 180 * dt;
+        p.life -= dt;
+        if (p.life <= 0) { World.particles.splice(i, 1); continue; }
+        cx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        cx.fillStyle = p.color;
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        cx.fill();
+        cx.globalAlpha = 1;
+      }
+    }
+
+    /* =========================================================================
+     * 3. PEDAGOGICAL GAMEPLAY STATE MACHINE (3 Seamless Literary Acts)
+     * ========================================================================= */
+    const Game = (() => {
+      let score = 0;
+      let pride = 35; // 0..100
+      let s1Step = 0;
+      let s2Step = 0;
+      let chantBeats = 0;
+      let activeFireflyIdx = null;
+
+      const SCENE1_STEPS = [
+        {
+          part: 'legs',
+          quote: 'Bộ phận 1 — <strong>Đôi càng</strong>: Nhà văn Tô Hoài đã dùng những từ ngữ giàu hình ảnh nào để khắc họa sức mạnh tuổi trẻ của Dế Mèn?',
+          options: [
+            { text: '✨ "mẫm bóng", các vuốt "cứng dần và nhọn hoắt"', ok: true, explain: 'Chính xác! Từ láy "mẫm bóng" và tính từ mạnh "nhọn hoắt" gợi tả đôi càng căng tràn sức sống.' },
+            { text: '🍂 "gầy gò và dài lêu nghêu như gã nghiện"', ok: false, explain: 'Chưa đúng rồi! Đây là chi tiết Dế Mèn dùng để miêu tả ngoại hình ốm yếu của Dế Choắt.' },
+            { text: '📄 "to khỏe và có nhiều gai nhọn"', ok: false, explain: 'Cách diễn đạt này chỉ kể thông tin bình thường, thiếu hẳn từ láy gợi hình đặc sắc của Tô Hoài.' }
+          ]
+        },
+        {
+          part: 'wings',
+          quote: 'Bộ phận 2 — <strong>Đôi cánh</strong>: Trước kia cánh ngắn <em>"hủn hoẳn"</em>, nay đôi cánh của chàng dế thanh niên thay đổi ra sao?',
+          options: [
+            { text: '🪶 Thành cái áo dài kín xuống tận chấm đuôi', ok: true, explain: 'Tuyệt vời! Phép so sánh ngầm "cái áo dài" làm hiện lên vẻ chững chạc, lịch lãm đầy kiêu hãnh.' },
+            { text: '🦗 Cánh chỉ ngắn củn đến giữa lưng, hở cả mạng sườn', ok: false, explain: 'Đây là đôi cánh tội nghiệp bẩm sinh của chàng Dế Choắt mất rồi!' },
+            { text: '💨 Mọc dài ra để bay vút lên tận mây xanh', ok: false, explain: 'Trong văn bản, Tô Hoài nhấn mạnh vẻ sang trọng "áo dài kín xuống tận chấm đuôi" và tiếng giòn giã khi giương cánh.' }
+          ]
+        },
+        {
+          part: 'head',
+          quote: 'Bộ phận 3 — <strong>Cái đầu & Đôi râu</strong>: Chi tiết nào vừa tả ngoại hình cường tráng vừa hé lộ nét tính cách <em>"rất bướng"</em> của Dế Mèn?',
+          options: [
+            { text: '👑 Đầu to nổi từng tảng, hai sợi râu uốn cong hùng dũng', ok: true, explain: 'Xuất sắc! Từ ngoại hình "nổi từng tảng, rất bướng" và "hùng dũng", Tô Hoài đã khéo léo dự báo tính cách kiêu ngạo của nhân vật.' },
+            { text: '🌱 Râu cụt có một mẩu và mặt mũi ngẩn ngơ', ok: false, explain: 'Đó là nét tội nghiệp của Dế Choắt dưới cái nhìn khinh thường ban đầu của Dế Mèn.' }
+          ]
+        },
+        {
+          part: 'kick',
+          quote: 'Hành động — <strong>Thử sự lợi hại của chiếc vuốt</strong>: Khi Dế Mèn <em>"co cẳng lên, đạp phanh phách vào các ngọn cỏ"</em>, Tô Hoài dùng phép so sánh nào?',
+          options: [
+            { text: '⚔️ Ngọn cỏ gãy rạp, y như có nhát dao vừa lia qua', ok: true, explain: 'Quá chuẩn! Động từ mạnh + từ láy tượng thanh "phanh phách" + so sánh "nhát dao vừa lia qua" đẩy sự kiêu căng của Dế Mèn lên đỉnh điểm!' },
+            { text: '🍃 Ngọn cỏ rung rinh nhẹ nhàng trong làn gió sớm', ok: false, explain: 'Hình ảnh này quá hiền hòa, không thể hiện được sức mạnh và vẻ hung hăng khoe tài của Dế Mèn.' }
+          ]
+        }
+      ];
+
+      const FIREFLY_QUESTIONS = [
+        {
+          id: 0, x: 310, y: 210, label: '✨ Đom đóm 1: Lời trăng trối', done: false,
+          quote: 'Trước lúc nhắm mắt, Dế Choắt khuyên: <em>"Ở đời mà có thói hung hăng bậy bạ, có óc mà không biết nghĩ, sớm muộn rồi cũng mang vạ vào mình đấy."</em> Câu nói giúp Dế Mèn nhận ra điều gì?',
+          options: [
+            { text: '💡 Sức mạnh cơ bắp nếu đi kèm sự kiêu căng, thiếu suy nghĩ sẽ gây tai họa cho người khác và chính mình', ok: true, explain: 'Đúng vậy! Đó chính là cốt lõi của "bài học đường đời đầu tiên" ở tuổi bước vào đời.' },
+            { text: '🕳️ Lần sau muốn trêu ai thì phải đào hang cho bạn sâu hơn một chút', ok: false, explain: 'Chưa chạm tới chiều sâu đạo lý! Vấn đề không nằm ở chiếc hang mà ở thái độ sống hung hăng, ích kỷ.' }
+          ]
+        },
+        {
+          id: 1, x: 540, y: 175, label: '✨ Đom đóm 2: Ngôi kể "tôi"', done: false,
+          quote: 'Vì sao nhà văn Tô Hoài để Dế Mèn <strong>trực tiếp xưng "tôi" (ngôi thứ nhất)</strong> kể lại lỗi lầm đáng xấu hổ của chính mình?',
+          options: [
+            { text: '📖 Giúp lời tự thú, sự ăn năn hối hận vang lên chân thực, sâu sắc và dễ chạm tới trái tim người đọc', ok: true, explain: 'Chính xác! Khi tự mình nhìn thẳng vào lỗi lầm để kể lại, sự hối cải mới thực sự thấm thía.' },
+            { text: '🎭 Để câu chuyện chỉ xoay quanh một nhân vật duy nhất, không cần tả người khác', ok: false, explain: 'Ngôi thứ nhất vẫn miêu tả rất sinh động Dế Choắt và chị Cốc qua lăng kính chủ quan của "tôi".' }
+          ]
+        },
+        {
+          id: 2, x: 775, y: 220, label: '✨ Đom đóm 3: Chuỗi tâm lý', done: false,
+          quote: 'Hãy chọn đúng <strong>sự vận động tâm lý</strong> của Dế Mèn xuyên suốt văn bản:',
+          options: [
+            { text: '🌱 Kiêu căng, xốc nổi → Khiếp sợ khi gây họa → Bàng hoàng, ân hận chân thành', ok: true, explain: 'Tuyệt vời! Nhân vật không đứng yên mà trưởng thành qua vấp ngã — vẻ đẹp nhân văn lớn nhất của tác phẩm.' },
+            { text: '⚡ Luôn dũng cảm, hào hiệp → Buồn bã vì không kịp cứu bạn → Quyết tâm trả thù chị Cốc', ok: false, explain: 'Không đúng với văn bản: Dế Mèn đã nằm im thin thít vì khiếp sợ và sau đó tự trách chính mình.' }
+          ]
+        }
+      ];
+
+      function updateHUD(sceneTitle, moodName, moodVal, moodColor) {
+        document.getElementById('hudSceneLabel').textContent = sceneTitle;
+        document.getElementById('moodLabel').textContent = moodName;
+        const bar = document.getElementById('moodBar');
+        bar.style.width = Math.max(8, Math.min(100, moodVal)) + '%';
+        bar.style.background = moodColor;
+        document.getElementById('scoreVal').textContent = score;
+
+        [1, 2, 3].forEach(n => {
+          document.getElementById('tab' + n).classList.toggle('active', World.targetScene === n);
+        });
+      }
+
+      function showDock({ tag, tagClass = '', hint = '', quote = '', choices = [], feedbackHtml = '' }) {
+        const card = document.getElementById('dockCard');
+        card.classList.remove('hidden');
+        const tagEl = document.getElementById('dockTag');
+        tagEl.textContent = tag;
+        tagEl.className = 'speaker-tag ' + tagClass;
+        document.getElementById('dockHint').textContent = hint;
+        document.getElementById('dockQuote').innerHTML = quote;
+
+        const grid = document.getElementById('dockChoices');
+        grid.innerHTML = '';
+        choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'word-card' + (ch.cls ? ' ' + ch.cls : '');
+          btn.innerHTML = ch.label;
+          btn.disabled = !!ch.disabled;
+          btn.onclick = ch.onClick;
+          grid.appendChild(btn);
+        });
+
+        document.getElementById('dockFeedback').innerHTML = feedbackHtml;
+      }
+
+      function triggerGrassKick() {
+        World.deMen.kickTimer = 0.55;
+        Sound.kickGrass();
+        spawnBurst(World.deMen.x + 50, World.deMen.y - 10, '#f6c467', 24);
+        for (const b of World.grass) {
+          if (Math.abs(b.x - World.deMen.x) < 190) {
+            b.bend = (b.x >= World.deMen.x ? 1 : -1) * 38;
+          }
+        }
+      }
+
+      /* ---------------- SCENE 1: Khắc họa chân dung ---------------- */
+      function enterScene1() {
+        World.targetScene = 1;
+        World.undergroundView = 0;
+        World.hotspots = [];
+        World.deMen.burrowDepth = 0;
+        World.deMen.mood = 'proud';
+        World.deChoat.visible = true;
+        World.chiCoc.swoop = 0;
+        World.chiCoc.alert = 0;
+        s1Step = 0;
+        pride = 35;
+        updateHUD('🌿 Cảnh 1/3 · Bờ cỏ nắng sớm', 'Độ kiêu căng', pride, '#e59838');
+        renderScene1Step();
+      }
+
+      function renderScene1Step() {
+        if (s1Step >= SCENE1_STEPS.length) {
+          World.activePartHighlight = null;
+          showDock({
+            tag: 'Hoàn thành Cảnh 1',
+            tagClass: 'gold',
+            hint: 'Chân dung chàng dế thanh niên cường tráng nhưng kiêu ngạo đã hiện lên trọn vẹn!',
+            quote: '<em>"Tôi đi đứng oai vệ. Mỗi bước đi, tôi làm điệu dún dẩy các khoeo chân, rung lên rung xuống hai chiếc râu... Tôi tợn lắm. Dám cà khịa với tất cả mọi bà con trong xóm."</em>',
+            choices: [],
+            feedbackHtml: `<div class="feedback-banner">
+              <span>🌟 Nghệ thuật Tô Hoài: Dùng <strong>từ láy gợi hình, tượng thanh</strong> kết hợp <strong>so sánh</strong> để từ ngoại hình làm bật nét tính cách kiêu căng.</span>
+              <button class="cta-btn gold" onclick="Game.jumpScene(2)">Sang Cảnh 2: Trêu chị Cốc →</button>
+            </div>`
+          });
+          return;
+        }
+
+        const st = SCENE1_STEPS[s1Step];
+        World.activePartHighlight = st.part;
+        showDock({
+          tag: `Cảnh 1 · Khắc họa Ngoại hình (${s1Step + 1}/4)`,
+          tagClass: 'gold',
+          hint: 'Chọn chi tiết ngôn từ nguyên gốc của nhà văn Tô Hoài',
+          quote: st.quote,
+          choices: st.options.map((opt) => ({
+            label: opt.text,
+            onClick: (e) => {
+              if (opt.ok) {
+                e.currentTarget.classList.add('correct');
+                World.deMen.upgraded[st.part] = true;
+                score += 25;
+                pride = Math.min(100, pride + 16);
+                triggerGrassKick();
+                Sound.successChord();
+                updateHUD('🌿 Cảnh 1/3 · Bờ cỏ nắng sớm', 'Độ kiêu căng', pride, '#df7a26');
+
+                document.querySelectorAll('#dockChoices .word-card').forEach(b => b.disabled = true);
+                document.getElementById('dockFeedback').innerHTML = `
+                  <div class="feedback-banner">
+                    <span>✅ ${opt.explain}</span>
+                    <button class="cta-btn" onclick="Game.nextS1()">Tiếp tục →</button>
+                  </div>`;
+              } else {
+                e.currentTarget.classList.add('wrong');
+                Sound.wrongBuzz();
+                document.getElementById('dockFeedback').innerHTML = `
+                  <div class="feedback-banner warn">
+                    <span>💡 ${opt.explain} Hãy thử chọn lại nhé!</span>
+                  </div>`;
+              }
+            }
+          }))
+        });
+      }
+
+      /* ---------------- SCENE 2: Trò đùa tai hại bên đầm nước ---------------- */
+      function enterScene2() {
+        World.targetScene = 2;
+        World.hotspots = [];
+        World.undergroundView = 0;
+        World.deMen.upgraded = { legs: true, wings: true, head: true, kick: true };
+        World.deMen.burrowDepth = 0;
+        World.deMen.mood = 'proud';
+        World.deChoat.visible = true;
+        World.deChoat.shiver = 0;
+        World.chiCoc.alert = 0;
+        World.chiCoc.swoop = 0;
+        s2Step = 0;
+        chantBeats = 0;
+        updateHUD('🌅 Cảnh 2/3 · Hoàng hôn bên đầm nước', 'Độ kiêu căng', 95, '#d65a31');
+        renderScene2Step();
+      }
+
+      function renderScene2Step() {
+        if (s2Step === 0) {
+          showDock({
+            tag: 'Cảnh 2 · Giải mã Động cơ Nhân vật',
+            tagClass: 'warn',
+            hint: 'Thấy chị Cốc lội bắt tép, Dế Mèn rủ Dế Choắt bày trò trêu ngươi',
+            quote: 'Dế Choắt hết lời van lơn: <em>"Thôi, em xin bác! Chị Cốc béo xù đứng trước cửa nhà ta đấy hả?"</em> Vì sao Dế Mèn vẫn khăng khăng cất tiếng hát trêu chị Cốc?',
+            choices: [
+              {
+                label: '😤 Muốn ra oai, chứng tỏ "ai cũng phải sợ ta" trước mặt kẻ yếu đuối như Dế Choắt',
+                onClick: (e) => {
+                  e.currentTarget.classList.add('correct');
+                  score += 25;
+                  Sound.successChord();
+                  World.deChoat.shiver = 1;
+                  document.querySelectorAll('#dockChoices .word-card').forEach(b => b.disabled = true);
+                  document.getElementById('dockFeedback').innerHTML = `
+                    <div class="feedback-banner">
+                      <span>✅ Chính xác! Sự sĩ diện hão và thói cậy khỏe khinh yếu đã che mờ lý trí của Dế Mèn, tạo nên <strong>nút thắt kịch tính</strong> của truyện.</span>
+                      <button class="cta-btn gold" onclick="Game.nextS2()">Tiếp: Khúc hát trêu ngươi →</button>
+                    </div>`;
+                }
+              },
+              {
+                label: '🛡️ Muốn đánh lạc hướng chị Cốc để bảo vệ tổ cho Dế Choắt',
+                onClick: (e) => {
+                  e.currentTarget.classList.add('wrong');
+                  Sound.wrongBuzz();
+                  document.getElementById('dockFeedback').innerHTML = `<div class="feedback-banner warn"><span>💡 Trước đó Dế Mèn từng mắng Dế Choắt và từ chối thông ngách sang nhà bạn cơ mà! Hãy suy nghĩ lại nhé.</span></div>`;
+                }
+              }
+            ]
+          });
+        } else if (s2Step === 1) {
+          const verses = [
+            '🎵 Nhịp 1: "Cái Cò, cái Vạc, cái Nông..."',
+            '🎵 Nhịp 2: "...Ba cái cùng béo, vặt lông cái nào?"',
+            '🎵 Nhịp 3: "Vặt lông cái Cốc cho tao!" (Chui tọt vào hang!)'
+          ];
+          showDock({
+            tag: 'Tương tác Kịch tính · Gõ nhịp đồng dao',
+            tagClass: 'warn',
+            hint: `Bấm đủ 3 nhịp hát véo von của Dế Mèn (${chantBeats}/3)`,
+            quote: 'Dế Mèn ghé sát cửa hang, cất giọng véo von trêu chị Cốc rồi ỷ thế mình có <strong>hang sâu nhiều ngách</strong> để trốn:',
+            choices: [
+              {
+                label: verses[chantBeats],
+                cls: 'selected',
+                onClick: () => {
+                  chantBeats++;
+                  Sound.gentleHarp(chantBeats * 2);
+                  spawnBurst(World.deMen.x - 40, World.deMen.y - 45, '#ffd27d', 14);
+                  if (chantBeats < 3) {
+                    World.chiCoc.alert = 0.5;
+                    renderScene2Step();
+                  } else {
+                    triggerClimaxCutscene();
+                  }
+                }
+              }
+            ]
+          });
+        }
+      }
+
+      function triggerClimaxCutscene() {
+        Sound.dramaticAlert();
+        World.chiCoc.alert = 1;
+        World.undergroundView = 1; // Reveal underground burrow comparison!
+        World.deMen.burrowDepth = 1;
+        World.deMen.mood = 'panicked';
+        updateHUD('⚡ Bi kịch Nút thắt · Mặt cắt hai chiếc hang', 'Nỗi khiếp sợ', 88, '#b84435');
+
+        // Animate Chi Coc swooping toward De Choat's shallow burrow
+        let progress = 0;
+        const anim = setInterval(() => {
+          progress += 0.04;
+          World.chiCoc.swoop = Math.min(1, progress);
+          if (progress >= 1) {
+            clearInterval(anim);
+            World.shake = 0.45;
+            World.deChoat.shiver = 2;
+            spawnBurst(795, 395, '#e8a598', 26);
+            setTimeout(() => { World.chiCoc.swoop = 0; }, 900);
+          }
+        }, 28);
+
+        showDock({
+          tag: 'Mặt cắt Lòng đất · Sự đối lập xót xa',
+          tagClass: 'warn',
+          hint: 'Quan sát hai chiếc hang dưới lòng đất trên màn hình!',
+          quote: 'Khi chị Cốc nổi giận giáng mỏ xuống: Dế Mèn nằm khểnh trong <em>hang sâu nhiều ngách</em> bình yên vô sự, nhưng vẫn <em>"khiếp, nằm im thin thít"</em>; còn Dế Choắt ở <em>tổ nông sát mặt đất</em> phải gánh trọn tai vạ oan uổng!',
+          choices: [],
+          feedbackHtml: `<div class="feedback-banner warn">
+            <span>💔 Chính sự ích kỷ (trước đó từ chối đào ngách thông sang nhà bạn) cộng với trò đùa xốc nổi đã dẫn tới bi kịch không thể cứu vãn.</span>
+            <button class="cta-btn gold" onclick="Game.jumpScene(3)">Sang Cảnh 3: Đêm thức tỉnh →</button>
+          </div>`
+        });
+      }
+
+      /* ---------------- SCENE 3: Đêm sương thức tỉnh & Ngôi kể thứ nhất ---------------- */
+      function enterScene3() {
+        World.targetScene = 3;
+        World.undergroundView = 0;
+        World.deMen.burrowDepth = 0;
+        World.deMen.mood = 'remorse';
+        World.deChoat.visible = false;
+        FIREFLY_QUESTIONS.forEach(q => q.done = false);
+        World.hotspots = FIREFLY_QUESTIONS;
+        activeFireflyIdx = null;
+        updateHUD('🌙 Cảnh 3/3 · Đêm sương bên nấm mộ cỏ non', 'Sự ăn năn & Trưởng thành', 100, '#38b28b');
+        renderScene3Hub();
+      }
+
+      function renderScene3Hub() {
+        const doneCount = FIREFLY_QUESTIONS.filter(q => q.done).length;
+        if (doneCount === FIREFLY_QUESTIONS.length) {
+          showDock({
+            tag: 'Trọn vẹn Bài học Đường đời Đầu tiên',
+            tagClass: 'gold',
+            hint: 'Cả 3 đom đóm ký ức đã tỏa sáng trên đồng cỏ đêm',
+            quote: '<em>"Tôi đứng lặng giờ lâu, nghĩ về bài học đường đời đầu tiên."</em> — Khoảnh khắc biết cúi đầu hối hận cũng chính là lúc Dế Mèn bắt đầu lớn lên thành một chàng dế nhân hậu, chín chắn.',
+            choices: [],
+            feedbackHtml: `<div class="feedback-banner">
+              <span>🏆 Hoàn thành cả 3 phân cảnh! Mở Sổ tay Tổng kết kiến thức Ngữ văn 6 ngay nhé.</span>
+              <button class="cta-btn gold" onclick="Game.openSummary()">Mở Tổng kết & Huy hiệu 🌟</button>
+            </div>`
+          });
+          return;
+        }
+
+        showDock({
+          tag: `Cảnh 3 · Thắp sáng Đom đóm Suy ngẫm (${doneCount}/3)`,
+          tagClass: '',
+          hint: 'Nhấp trực tiếp vào Đom đóm sáng trên bầu trời đêm hoặc chọn bên dưới',
+          quote: 'Trong đêm sương tĩnh lặng bên nấm mộ cỏ non của người bạn xấu số, Dế Mèn đứng lặng suy ngẫm. Hãy chạm vào từng <strong>Đom đóm Ký ức</strong> để giải mã chiều sâu tác phẩm:',
+          choices: FIREFLY_QUESTIONS.map((fq, idx) => ({
+            label: fq.done ? `✅ Đã mở: ${fq.label.replace('✨ ', '')}` : fq.label,
+            cls: fq.done ? 'correct' : '',
+            disabled: fq.done,
+            onClick: () => openFireflyQuestion(idx)
+          }))
+        });
+      }
+
+      function openFireflyQuestion(idx) {
+        activeFireflyIdx = idx;
+        const fq = FIREFLY_QUESTIONS[idx];
+        Sound.gentleHarp(idx + 1);
+        spawnBurst(fq.x, fq.renderY || fq.y, '#ffe682', 18);
+
+        showDock({
+          tag: fq.label,
+          tagClass: 'gold',
+          hint: 'Chọn cách hiểu sâu sắc nhất',
+          quote: fq.quote,
+          choices: fq.options.map(opt => ({
+            label: opt.text,
+            onClick: (e) => {
+              if (opt.ok) {
+                e.currentTarget.classList.add('correct');
+                fq.done = true;
+                score += 30;
+                Sound.successChord();
+                spawnBurst(fq.x, fq.renderY || fq.y, '#7ce8a8', 28);
+                updateHUD('🌙 Cảnh 3/3 · Đêm sương bên nấm mộ cỏ non', 'Sự ăn năn & Trưởng thành', 100, '#38b28b');
+                document.querySelectorAll('#dockChoices .word-card').forEach(b => b.disabled = true);
+                document.getElementById('dockFeedback').innerHTML = `
+                  <div class="feedback-banner">
+                    <span>🌟 ${opt.explain}</span>
+                    <button class="cta-btn" onclick="Game.backToS3Hub()">Tiếp tục →</button>
+                  </div>`;
+              } else {
+                e.currentTarget.classList.add('wrong');
+                Sound.wrongBuzz();
+                document.getElementById('dockFeedback').innerHTML = `
+                  <div class="feedback-banner warn">
+                    <span>💡 ${opt.explain} Hãy chọn lại nhé!</span>
+                  </div>`;
+              }
+            }
+          }))
+        });
+      }
+
+      // Canvas click listener for interactive hotspots & Dế Mèn kick easter egg
+      cv.addEventListener('pointermove', (e) => {
+        const r = cv.getBoundingClientRect();
+        World.mouseX = (e.clientX - r.left) * (W / r.width);
+        World.mouseY = (e.clientY - r.top) * (H / r.height);
+
+        let hovering = false;
+        for (const hs of World.hotspots) {
+          if (!hs.done && Math.hypot(World.mouseX - hs.x, World.mouseY - (hs.renderY || hs.y)) < 34) hovering = true;
+        }
+        if (Math.hypot(World.mouseX - World.deMen.x, World.mouseY - World.deMen.y) < 55) hovering = true;
+        cv.style.cursor = hovering ? 'pointer' : 'default';
+      });
+
+      cv.addEventListener('pointerdown', (e) => {
+        Sound.init();
+        const r = cv.getBoundingClientRect();
+        const mx = (e.clientX - r.left) * (W / r.width);
+        const my = (e.clientY - r.top) * (H / r.height);
+
+        // Check Scene 3 fireflies
+        for (let i = 0; i < World.hotspots.length; i++) {
+          const hs = World.hotspots[i];
+          if (!hs.done && Math.hypot(mx - hs.x, my - (hs.renderY || hs.y)) < 38) {
+            openFireflyQuestion(i);
+            return;
+          }
+        }
+
+        // Clicking Dế Mèn triggers lively grass kick in Scene 1
+        if (Math.hypot(mx - World.deMen.x, my - World.deMen.y) < 62 && World.targetScene === 1) {
+          triggerGrassKick();
+        }
+      });
+
+      return {
+        start() {
+          Sound.init();
+          Sound.startAmbient();
+          Sound.gentleHarp(0);
+          document.getElementById('introModal').classList.add('hidden');
+          enterScene1();
+        },
+        jumpScene(n) {
+          Sound.init();
+          document.getElementById('introModal').classList.add('hidden');
+          document.getElementById('summaryModal').classList.add('hidden');
+          if (n === 1) enterScene1();
+          else if (n === 2) enterScene2();
+          else enterScene3();
+        },
+        nextS1() { s1Step++; renderScene1Step(); },
+        nextS2() { s2Step = 1; renderScene2Step(); },
+        backToS3Hub() { renderScene3Hub(); },
+        openSummary() {
+          Sound.successChord();
+          document.getElementById('summaryLead').innerHTML =
+            `Chúc mừng em đã đạt <strong>${score} điểm Thấu Cảm Văn Học</strong> và khám phá trọn vẹn giá trị nội dung, nghệ thuật của văn bản <strong>Bài học đường đời đầu tiên</strong> (Tô Hoài).`;
+          document.getElementById('summaryModal').classList.remove('hidden');
+        },
+        closeSummaryAndExplore() {
+          document.getElementById('summaryModal').classList.add('hidden');
+        },
+        restart() {
+          score = 0;
+          World.deMen.upgraded = { legs: false, wings: false, head: false, kick: false };
+          document.getElementById('summaryModal').classList.add('hidden');
+          enterScene1();
+        },
+        toggleTeacherModal() {
+          document.getElementById('teacherModal').classList.toggle('hidden');
+        }
+      };
+    })();
+
+    /* =========================================================================
+     * 4. MAIN 60FPS ANIMATION LOOP
+     * ========================================================================= */
+    let lastTime = performance.now();
+    function animate(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      World.t += dt;
+
+      if (World.deMen.kickTimer > 0) World.deMen.kickTimer = Math.max(0, World.deMen.kickTimer - dt);
+      if (World.deChoat.shiver > 0) World.deChoat.shiver = Math.max(0, World.deChoat.shiver - dt * 0.5);
+      if (World.shake > 0) World.shake = Math.max(0, World.shake - dt);
+
+      cx.save();
+      if (World.shake > 0) {
+        cx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8);
+      }
+
+      drawSkyAndHills();
+      drawGrassLayer(0);
+      drawChiCoc();
+      drawGrassLayer(1);
+
+      // Smooth underground reveal in Scene 2
+      World.undergroundAlpha = lerp(World.undergroundAlpha, World.undergroundView, 0.06);
+      drawUndergroundCrossSection(World.undergroundAlpha);
+
+      drawDeChoat();
+      drawDeMen();
+      drawGrassLayer(2);
+      drawFirefliesAndParticles(dt);
+
+      cx.restore();
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
