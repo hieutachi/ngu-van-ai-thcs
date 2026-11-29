@@ -1,0 +1,13 @@
+=== PROMPT MẪU GIAI ĐOẠN 02: TẠO PHIẾU HỌC TẬP CẶP ĐÔI & BẢNG KIỂM CHẤM CHÉO ===
+Input đi kèm: Dán tệp `03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt` ở thư mục 01.
+
+--- BẮT ĐẦU SAO CHÉP TỪ ĐÂY ---
+Bạn là Tổ trưởng chuyên môn Ngữ văn THCS nắm vững Công văn 5512/BGDĐT-GDTrH.
+Từ văn bản "Bài học đường đời đầu tiên" đính kèm bên dưới, hãy thiết kế 01 Phiếu học tập làm theo cặp đôi trong 6 phút cho học sinh lớp 6 với mục tiêu:
+1. Lập bảng 2 cột tách biệt rõ: [Cột A: Chi tiết miêu tả ngoại hình cường tráng của Dế Mèn] và [Cột B: Chi tiết miêu tả hành động Dế Mèn trêu chọc, bắt nạt hàng xóm]. Yêu cầu học sinh phải trích dẫn nguyên văn từ ngữ trong văn bản.
+2. Ngay bên dưới bảng, thiết kế 01 "Bảng kiểm chấm chéo 3 tiêu chí" thật ngắn gọn (Có / Chưa) để hai bàn đổi phiếu kiểm tra cho nhau trong 1 phút, đặc biệt giúp phát hiện lỗi học sinh chép nhầm chi tiết hành động ("đạp phanh phách", "vuốt râu") sang cột ngoại hình.
+3. Kèm đáp án mẫu ngắn gọn dành cho giáo viên chiếu chốt bảng.
+
+[NGỮ LIỆU GỐC]:
+{{Dán nội dung tệp 03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt vào đây}}
+--- KẾT THÚC SAO CHÉP ---

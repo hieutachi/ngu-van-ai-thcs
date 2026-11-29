@@ -1,0 +1,20 @@
+=== PROMPT MẪU GIAI ĐOẠN 01: THIẾT KẾ PHIẾU CHẨN ĐOÁN ĐẦU GIỜ (5 PHÚT) ===
+Công cụ khuyên dùng: Gemini web (gemini.google.com) hoặc Qoder / ChatGPT
+Input đi kèm: Dán toàn bộ nội dung tệp `03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt` vào phần [NGỮ LIỆU GỐC].
+
+--- BẮT ĐẦU SAO CHÉP TỪ ĐÂY ---
+Bạn là giáo viên Ngữ văn lớp 6 giàu kinh nghiệm thực tế tại trường THCS.
+Tôi chuẩn bị dạy văn bản "Bài học đường đời đầu tiên" (Tô Hoài) cho lớp 6A (40 học sinh, năng lực không đồng đều).
+
+Dựa DUY NHẤT vào đoạn trích dưới đây, hãy giúp tôi thiết kế 01 "Phiếu đọc nhanh đầu giờ" (khổ giấy A5, thời gian làm đúng 4 phút, KHÔNG lấy điểm số theo Thông tư 22/2021) gồm 3 yêu cầu thật ngắn gọn:
+1. Một yêu cầu gạch chân trực tiếp trên văn bản để kiểm tra xem học sinh có phân biệt được từ ngữ tả NGOẠI HÌNH với từ ngữ tả HÀNH ĐỘNG của Dế Mèn hay không.
+2. Một câu hỏi trắc nghiệm kết hợp giơ thẻ màu (Xanh: Chắc chắn / Vàng: Phân vân / Đỏ: Chưa rõ) để kiểm tra xem học sinh có nhầm người kể chuyện xưng "tôi" với tác giả Tô Hoài hay không.
+3. Một câu hỏi kết nối trải nghiệm thực tế 1 dòng (về sự tự tin và kiêu căng) để dẫn dắt vào bài.
+
+Yêu cầu trình bày:
+- Ngôn ngữ gần gũi với học sinh lớp 6, không dùng thuật ngữ hàn lâm, không đánh đố.
+- Cuối phiếu có mục "Hướng dẫn xử lý nhanh 60 giây cho Giáo viên": nếu thấy học sinh giơ thẻ Vàng/Đỏ hoặc gạch nhầm từ chỉ hành động thì giáo viên xử lý ghép cặp thế nào ngay trong tiết dạy.
+
+[NGỮ LIỆU GỐC]:
+{{Dán nội dung tệp 03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt vào đây}}
+--- KẾT THÚC SAO CHÉP ---

@@ -1,0 +1,15 @@
+=== PROMPT MẪU GIAI ĐOẠN 05: CHUYỂN GIAO MA TRẬN SANG ĐỀ THI ĐỊNH KÌ 90 PHÚT (CV 3175) ===
+Input cần dán: Ngữ liệu truyện đồng thoại MỚI ngoài SGK (`03_Input_Ngu_Lieu_Moi_Ngoai_SGK_Mau.txt`).
+
+--- BẮT ĐẦU SAO CHÉP TỪ ĐÂY ---
+Bạn là Tổ trưởng chuyên môn Ngữ văn THCS xây dựng đề kiểm tra định kì cuối Học kì I môn Ngữ văn lớp 6 (thời gian 90 phút, tổng 10,0 điểm) theo đúng Thông tư 22/2021 và Công văn 3175/BGDĐT-GDTrH.
+
+Từ đoạn truyện đồng thoại MỚI dưới đây, hãy thiết kế đề thi hoàn chỉnh gồm 2 phần:
+1. PHẦN ĐỌC HIỂU (6,0 điểm) — Giữ đúng tỉ lệ ma trận 40% Nhận biết (2,4đ) – 30% Thông hiểu (1,8đ) – 30% Vận dụng (1,8đ) gồm 6 câu tự luận ngắn:
+   - Không dùng câu hỏi mẹo; 100% câu hỏi buộc học sinh trích dẫn hoặc bám sát chi tiết trong đoạn trích.
+2. PHẦN VIẾT (4,0 điểm) — 01 câu viết bài văn kể lại một trải nghiệm đáng nhớ của bản thân (có liên hệ tự nhiên với chủ đề bài học nhận ra lỗi sai/sự khiêm tốn từ phần Đọc hiểu).
+3. Kèm theo Đáp án và Hướng dẫn chấm chi tiết đến từng 0,25 điểm cho cả hai phần.
+
+[NGỮ LIỆU MỚI NGOÀI SGK]:
+{{Dán nội dung tệp 03_Input_Ngu_Lieu_Moi_Ngoai_SGK_Mau.txt vào đây}}
+--- KẾT THÚC SAO CHÉP ---

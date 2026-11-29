@@ -1,0 +1,19 @@
+=== PROMPT MẪU GIAI ĐOẠN 06: PHÂN TÍCH BẢNG ĐIỂM & VIẾT BÁO CÁO CHẤT LƯỢNG BÀI GIẢNG ===
+Input cần dán: Bảng điểm CSV từ tệp `04_Kiem_Tra.../05_Ket_Qua.../Bang_Diem_Tong_Hop_40_HS_Lop_6A.csv` kèm 2–3 dòng ghi chú giờ dạy của giáo viên.
+
+--- BẮT ĐẦU SAO CHÉP TỪ ĐÂY ---
+Bạn là chuyên gia khảo thí và bồi dưỡng chuyên môn Ngữ văn THCS.
+Dưới đây là bảng điểm chi tiết từng câu (Câu 1 đến Câu 7, theo ma trận 40% Nhận biết – 30% Thông hiểu – 30% Vận dụng) của 40 học sinh Lớp 6A và ghi chép thực tế giờ dạy của tôi.
+
+Hãy tổng hợp giúp tôi Báo cáo đánh giá chất lượng bài giảng ngắn gọn, thực chất (TUYỆT ĐỐI KHÔNG viết lời khen sáo rỗng) gồm 4 mục:
+1. Thống kê số lượng và tỉ lệ % học sinh đạt >= 70% số điểm ở từng mức độ (Nhận biết, Thông hiểu, Vận dụng) và tỉ lệ Tốt / Khá / Đạt / Chưa đạt theo Thông tư 22/2021.
+2. Chỉ ra chính xác 02 câu hỏi học sinh mất điểm nhiều nhất ("điểm nghẽn"), phân tích nguyên nhân từ cả hai phía: thói quen làm bài của học sinh VÀ hạn chế trong phân bổ thời gian/cách hướng dẫn của giáo viên trên lớp.
+3. Đề xuất 03 chỉnh sửa cụ thể, đo đếm được vào Kế hoạch bài dạy (KHBD) khi dạy bài này cho lớp 6B kế tiếp.
+4. Lập danh sách phân nhóm học sinh: Nhóm phụ đạo (<5,0đ — cần rèn đúng kỹ năng gì trong 25 phút) và Nhóm bồi dưỡng (>=8,0đ — giao bài tập nâng cao gì).
+
+[GHI CHÉP GIỜ DẠY CỦA GIÁO VIÊN]:
+Hoạt động 2 đọc phân vai bị quá giờ 4 phút nên phần hướng dẫn công thức nêu tác dụng biện pháp so sánh phải nói lướt nhanh.
+
+[DỮ LIỆU BẢNG ĐIỂM CSV LỚP 6A]:
+{{Dán nội dung tệp Bang_Diem_Tong_Hop_40_HS_Lop_6A.csv vào đây}}
+--- KẾT THÚC SAO CHÉP ---

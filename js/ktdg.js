@@ -430,6 +430,216 @@
     avg: "6,85"
   };
 
+  /* --------------------- 6. CẤU TRÚC THƯ MỤC MẪU THEO LỚP --------------------- */
+  const BASE_FOLDER_URL = "ho-so-mau-theo-lop/Lop_6A_NguVan6_BaiHocDuongDoiDauTien/";
+  const FOLDER_MODULES = [
+    {
+      code: "00",
+      name: "Thư mục gốc Lớp 6A",
+      sub: "Bản đồ quy trình & Danh sách 40 HS",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/",
+      title: "00 · Bản đồ sử dụng thư mục & Sổ theo dõi tiến trình Lớp 6A",
+      desc: "Điểm xuất phát khi giáo viên mở thư mục của một lớp: giải thích quy ước đặt tên tệp theo 6 chặng thời gian, quy tắc bảo mật mã số học sinh (HS01..HS40) khi dùng AI và bảng tổng hợp theo dõi dọc cả bài học.",
+      flow: [
+        { k: "1. Chuẩn bị", v: "Nhân bản thư mục này cho từng lớp dạy (6A, 6B, 6C)." },
+        { k: "2. Quy ước", v: "Mỗi chặng đều xếp: Hướng dẫn → Prompt → Input/Rubric → Kết quả." },
+        { k: "3. Sổ theo dõi", v: "Cập nhật từ Thẻ màu đầu giờ đến Điểm kiểm tra & Nhóm phụ đạo." },
+        { k: "4. Lưu trữ", v: "Đóng gói nộp hồ sơ chuyên môn tổ chỉ bằng 1 thao tác nén." }
+      ],
+      files: [
+        { tag: "HƯỚNG DẪN", badge: "blue", name: "00_DOC_TRUOC_Huong_Dan_Su_Dung_Thu_Muc.md", note: "Tóm tắt cấu trúc 6 thư mục con và 3 nguyên tắc an toàn khi dùng AI.", rel: "00_DOC_TRUOC_Huong_Dan_Su_Dung_Thu_Muc.md" },
+        { tag: "BÌA HỒ SƠ", badge: "green", name: "00_HUONG_DAN_QUY_TRINH_VA_CACH_DUNG.docx", note: "Bản Word in kẹp đầu hồ sơ: bảng tra cứu mở tệp nào, nạp Input gì ở từng thời điểm.", rel: "00_HUONG_DAN_QUY_TRINH_VA_CACH_DUNG.docx" },
+        { tag: "DANH SÁCH LỚP", badge: "gold", name: "00_Danh_Sach_40_HS_Lop_6A_Theo_Doi_Tien_Trinh.csv", note: "Bảng Excel/CSV 40 học sinh Lớp 6A xuyên suốt từ Giai đoạn 1 đến Giai đoạn 6.", rel: "00_Danh_Sach_40_HS_Lop_6A_Theo_Doi_Tien_Trinh.csv" }
+      ],
+      promptTitle: "",
+      promptBody: ""
+    },
+    {
+      code: "01",
+      name: "01_Truoc_Khi_Day",
+      sub: "Chuẩn bị, Input gốc & Chẩn đoán 5′",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/01_Truoc_Khi_Day_Chan_Doan_Dau_Vao/",
+      title: "01 · Trước khi bắt đầu — Chuẩn bị nội dung gì & Chẩn đoán đầu giờ",
+      desc: "Trả lời câu hỏi “Từ khâu chuẩn bị cần có nội dung gì?”: Cần có YCCĐ Thông tư 32, văn bản gốc đã soát từng chữ theo SGK làm Input chuẩn, dự kiến trước bẫy nhầm lẫn của HS lớp 6 và phiếu đọc nhanh A5 5 phút đầu tiết (không lấy điểm).",
+      flow: [
+        { k: "1. Input chuẩn bị", v: "Văn bản gốc SGK đã kiểm chứng + YCCĐ truyện đồng thoại TT 32." },
+        { k: "2. Prompt đầu giờ", v: "Sinh phiếu đọc nhanh A5 kiểm tra ngôi kể & tách ngoại hình." },
+        { k: "3. Công cụ phát HS", v: "Phiếu A5 (4 phút) + Thẻ màu Xanh / Vàng / Đỏ." },
+        { k: "4. Kết quả lưu lại", v: "31 Xanh · 6 Vàng · 3 Đỏ → Sơ đồ ghép cặp hỗ trợ ngay trong tiết." }
+      ],
+      files: [
+        { tag: "HƯỚNG DẪN", badge: "blue", name: "01_Huong_Dan_Nhiem_Vu_Chuan_Bi.md", note: "4 nội dung giáo viên phải chuẩn bị trước giờ lên lớp & kịch bản 5 phút đầu tiết.", rel: "01_Truoc_Khi_Day_Chan_Doan_Dau_Vao/01_Huong_Dan_Nhiem_Vu_Chuan_Bi.md" },
+        { tag: "PROMPT MẪU", badge: "warm", name: "02_Prompt_Mau_Thiet_Ke_Phieu_Chan_Doan.txt", note: "Câu lệnh tạo phiếu chẩn đoán 5 phút đầu giờ không chấm điểm.", rel: "01_Truoc_Khi_Day_Chan_Doan_Dau_Vao/02_Prompt_Mau_Thiet_Ke_Phieu_Chan_Doan.txt" },
+        { tag: "INPUT GỐC", badge: "gold", name: "03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt", note: "Đoạn trích chuẩn SGK Ngữ văn 6 Tập 1 — dùng làm Input duy nhất chống AI bịa.", rel: "01_Truoc_Khi_Day_Chan_Doan_Dau_Vao/03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt" },
+        { tag: "PHIẾU IN HS", badge: "green", name: "04_Phieu_Doc_Nhanh_A5_In_Cho_HS.docx", note: "Phiếu khởi động 3 câu ngắn in khổ A5 phát đầu giờ.", rel: "01_Truoc_Khi_Day_Chan_Doan_Dau_Vao/04_Phieu_Doc_Nhanh_A5_In_Cho_HS.docx" },
+        { tag: "KẾT QUẢ", badge: "", name: "05_Ket_Qua_Chan_Doan_Xep_Cap_Lop_6A.docx", note: "Thống kê thẻ màu thực tế Lớp 6A và danh sách ghép cặp bạn thẻ Xanh kèm bạn thẻ Đỏ.", rel: "01_Truoc_Khi_Day_Chan_Doan_Dau_Vao/05_Ket_Qua_Chan_Doan_Xep_Cap_Lop_6A.docx" }
+      ],
+      promptTitle: "Prompt mẫu Giai đoạn 01 (Thiết kế phiếu chẩn đoán 5 phút đầu giờ)",
+      promptBody: "Bạn là giáo viên Ngữ văn lớp 6 giàu kinh nghiệm. Dựa DUY NHẤT vào [NGỮ LIỆU GỐC] bên dưới, hãy thiết kế 01 Phiếu đọc nhanh đầu giờ (khổ A5, làm trong 4 phút, KHÔNG lấy điểm theo TT 22/2021) gồm:\n1) Yêu cầu gạch chân 3 từ ngữ để kiểm tra HS có nhầm HÀNH ĐỘNG sang NGOẠI HÌNH không.\n2) Câu hỏi giơ thẻ Xanh/Vàng/Đỏ kiểm tra HS có nhầm người kể xưng 'tôi' với tác giả Tô Hoài không.\n3) 1 câu kết nối trải nghiệm tự tin vs kiêu căng + Hướng dẫn xử lý ghép cặp 60 giây cho GV."
+    },
+    {
+      code: "02",
+      name: "02_Trong_Khi_Day",
+      sub: "Phiếu cặp đôi, Checklist & Sửa nóng",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/02_Trong_Khi_Day_Danh_Gia_Qua_Trinh/",
+      title: "02 · Trong khi dạy — Nhiệm vụ cặp đôi, Bảng kiểm chấm chéo & Sửa lỗi nóng",
+      desc: "Tổ chức đánh giá quá trình ngay trong chuỗi hoạt động Công văn 5512 (25–30 phút): học sinh thảo luận cặp đôi điền bảng 2 cột có trích dẫn, dùng Bảng kiểm 3 tiêu chí chấm chéo và giáo viên chốt lỗi ngay tại phút 18.",
+      flow: [
+        { k: "1. Input", v: "Đoạn 1 & Đoạn 2 văn bản Dế Mèn + nhiệm vụ thảo luận 6 phút." },
+        { k: "2. Prompt quá trình", v: "Tạo bảng phân loại 2 cột + Checklist 3 tiêu chí chấm chéo." },
+        { k: "3. Rubric / Bảng kiểm", v: "HS đổi phiếu tích Đạt / Cần sửa trong 60 giây tại bàn." },
+        { k: "4. Kết quả lưu lại", v: "Biên bản phát hiện 14/40 HS nhầm “đạp phanh phách” & sửa tại chỗ." }
+      ],
+      files: [
+        { tag: "HƯỚNG DẪN", badge: "blue", name: "01_Huong_Dan_Nhiem_Vu_Trong_Tiet.md", note: "Kịch bản giao Nhiệm vụ A (cặp đôi 6′) & Nhiệm vụ B (nhóm 4 8′).", rel: "02_Trong_Khi_Day_Danh_Gia_Qua_Trinh/01_Huong_Dan_Nhiem_Vu_Trong_Tiet.md" },
+        { tag: "PROMPT MẪU", badge: "warm", name: "02_Prompt_Mau_Tao_Phieu_Cap_Doi_Checklist.txt", note: "Câu lệnh sinh phiếu học tập 2 cột kèm bảng kiểm phát hiện lỗi nhầm.", rel: "02_Trong_Khi_Day_Danh_Gia_Qua_Trinh/02_Prompt_Mau_Tao_Phieu_Cap_Doi_Checklist.txt" },
+        { tag: "PHIẾU & CHECKLIST", badge: "green", name: "03_Phieu_Thao_Luan_Cap_Doi_va_Checklist.docx", note: "Phiếu in cho các cặp bàn kèm 3 tiêu chí kiểm tra chéo.", rel: "02_Trong_Khi_Day_Danh_Gia_Qua_Trinh/03_Phieu_Thao_Luan_Cap_Doi_va_Checklist.docx" },
+        { tag: "KẾT QUẢ", badge: "", name: "04_Ghi_Chep_Quan_Sat_Loi_Nong_Lop_6A.docx", note: "Ghi nhận 14/40 HS nhầm động từ hành động sang ngoại hình và hiệu quả sau sửa nóng.", rel: "02_Trong_Khi_Day_Danh_Gia_Qua_Trinh/04_Ghi_Chep_Quan_Sat_Loi_Nong_Lop_6A.docx" }
+      ],
+      promptTitle: "Prompt mẫu Giai đoạn 02 (Tạo phiếu cặp đôi & Bảng kiểm chấm chéo)",
+      promptBody: "Từ văn bản 'Bài học đường đời đầu tiên' đính kèm, hãy thiết kế 01 Phiếu học tập cặp đôi (6 phút) cho lớp 6:\n1) Bảng 2 cột tách rõ [Ngoại hình cường tráng] và [Hành động bắt nạt hàng xóm], yêu cầu trích nguyên văn.\n2) 'Bảng kiểm chấm chéo 3 tiêu chí' ngay chân phiếu để 2 bàn đổi bài kiểm tra trong 1 phút, tập trung bắt lỗi chép nhầm cử chỉ ('đạp phanh phách', 'vuốt râu') sang ngoại hình."
+    },
+    {
+      code: "03",
+      name: "03_Ket_Thuc_Tiet",
+      sub: "Vé ra cửa 5′ cuối & Điều chỉnh",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/03_Ket_Thuc_Tiet_Ve_Ra_Cua/",
+      title: "03 · Kết thúc tiết học — Vé ra cửa (Exit Ticket) & Chuẩn bị tiết kế tiếp",
+      desc: "Thu phản hồi của 100% học sinh trong 5 phút cuối tiết bằng mẫu phiếu cắt tư tiết kiệm giấy; phân thành 3 xấp để biết chính xác cần bù đắp gì trong 5 phút đầu tiết sau.",
+      flow: [
+        { k: "1. Input", v: "40 mảnh phiếu Vé ra cửa thu tại cửa lớp khi hết giờ." },
+        { k: "2. Prompt tổng hợp", v: "Thiết kế hoạt động 5 phút đầu tiết sau giải quyết đúng chỗ HS vướng." },
+        { k: "3. Công cụ", v: "Mẫu 4 phiếu trên 1 trang A4 (10 tờ A4 cắt đủ cho cả lớp 40 em)." },
+        { k: "4. Kết quả lưu lại", v: "24 nắm vững · 11 lúng túng phép so sánh · 5 trích dẫn lan man." }
+      ],
+      files: [
+        { tag: "HƯỚNG DẪN", badge: "blue", name: "01_Huong_Dan_Nhiem_Vu_Cuoi_Tiet.md", note: "Cách thu phiếu trong 30 giây và phân 3 xấp trong 5 phút cuối ngày.", rel: "03_Ket_Thuc_Tiet_Ve_Ra_Cua/01_Huong_Dan_Nhiem_Vu_Cuoi_Tiet.md" },
+        { tag: "PROMPT MẪU", badge: "warm", name: "02_Prompt_Mau_Tong_Hop_Ve_Ra_Cua.txt", note: "Câu lệnh biến thống kê Vé ra cửa thành bài tập mở đầu 5 phút tiết sau.", rel: "03_Ket_Thuc_Tiet_Ve_Ra_Cua/02_Prompt_Mau_Tong_Hop_Ve_Ra_Cua.txt" },
+        { tag: "MẪU IN A4", badge: "green", name: "03_Mau_In_Ve_Ra_Cua_4_Phieu_Tren_1_A4.docx", note: "Bản dàn sẵn 4 phiếu/trang A4 để giáo viên in cắt nhanh.", rel: "03_Ket_Thuc_Tiet_Ve_Ra_Cua/03_Mau_In_Ve_Ra_Cua_4_Phieu_Tren_1_A4.docx" },
+        { tag: "KẾT QUẢ", badge: "", name: "04_Ket_Qua_Tong_Hop_40_Phieu_Lop_6A.docx", note: "Tổng hợp thực tế 40 phiếu Lớp 6A và khung công thức 2 bước dạy bù.", rel: "03_Ket_Thuc_Tiet_Ve_Ra_Cua/04_Ket_Qua_Tong_Hop_40_Phieu_Lop_6A.docx" }
+      ],
+      promptTitle: "Prompt mẫu Giai đoạn 03 (Từ Vé ra cửa thiết kế 5 phút bù lấp đầu tiết sau)",
+      promptBody: "Tôi vừa thu 40 phiếu Vé ra cửa lớp 6A: 24 em nắm vững, 11 em lúng túng không biết viết tác dụng phép so sánh sao cho đủ ý, 5 em chép dẫn chứng quá dài. Hãy thiết kế hoạt động 5 phút đầu tiết kế tiếp gồm: (1) Công thức 2 dòng nêu tác dụng phép so sánh kèm ví dụ câu 'ngọn cỏ gãy rạp y như có nhát dao vừa lia qua'; (2) Mẹo nhặt từ khóa dẫn chứng đặt vào ngoặc kép trong 60 giây."
+    },
+    {
+      code: "04",
+      name: "04_Kiem_Tra_45_Phut ★",
+      sub: "4 ngăn: Prompt · Đề/Rubric · Bài HS · Điểm",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/",
+      title: "04 · Kiểm tra 45 phút — Tách biệt rạch ròi 4 ngăn: Prompt · Đề & Rubric · Bài HS · Kết quả",
+      desc: "Giải đáp trực tiếp câu hỏi “Đề, Rubric chấm, bài kiểm tra của học sinh và kết quả chấm nằm ở đâu?”: Toàn bộ được chia thành 4 thư mục con đánh số 02 → 05 để không bao giờ lẫn đề in cho trò với đáp án của thầy, hay lẫn bài thô chưa chấm với bảng điểm đã duyệt.",
+      flow: [
+        { k: "Ngăn 02 · Prompts", v: "Prompt_01 (Ra đề 40-30-30) & Prompt_02 (Chấm nháp + lời phê TT22)." },
+        { k: "Ngăn 03 · Đề & Rubric", v: "Tách riêng: Đề có dòng kẻ cho HS vs Ma trận & Rubric 0,25đ cho GV." },
+        { k: "Ngăn 04 · Bài HS (Input)", v: "Lưu bài làm học sinh đặt mã HS01, HS02, HS03 (ẩn danh an toàn)." },
+        { k: "Ngăn 05 · Kết quả chấm", v: "Phiếu chấm chi tiết 3 bài mẫu + Bảng điểm CSV toàn bộ 40 HS." }
+      ],
+      files: [
+        { tag: "SƠ ĐỒ 4 NGĂN", badge: "blue", name: "01_Huong_Dan_Quy_Trinh_Ra_De_Va_Cham.md", note: "Quy định rõ từng ngăn lưu tệp gì và quy trình chấm 4 bước.", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/01_Huong_Dan_Quy_Trinh_Ra_De_Va_Cham.md" },
+        { tag: "NGĂN 02 · PROMPT ĐỀ", badge: "warm", name: "02_Prompts.../Prompt_01_Thiet_Ke_De_40_30_30_Co_Dan_Chung.txt", note: "Prompt thiết kế đề 10đ (40-30-30) buộc dẫn chứng, không câu hỏi mẹo.", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/02_Prompts_Kiem_Tra_Va_Cham_Bai/Prompt_01_Thiet_Ke_De_40_30_30_Co_Dan_Chung.txt" },
+        { tag: "NGĂN 02 · PROMPT CHẤM", badge: "warm", name: "02_Prompts.../Prompt_02_Ho_Tro_Cham_Nhap_Viet_Loi_Phe_TT22.txt", note: "Prompt đối chiếu bài làm HS với Rubric 0,25đ & nháp lời phê 2 vế TT 22.", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/02_Prompts_Kiem_Tra_Va_Cham_Bai/Prompt_02_Ho_Tro_Cham_Nhap_Viet_Loi_Phe_TT22.txt" },
+        { tag: "NGĂN 03 · ĐỀ IN HS", badge: "green", name: "03_De_Bai.../De_Chinh_Thuc_In_Cho_Hoc_Sinh_Lop_6A.docx", note: "Đề phát cho học sinh: đã ẩn nhãn mức độ và kẻ sẵn dòng chấm làm bài.", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/03_De_Bai_Va_Ma_Tran_Rubric/De_Chinh_Thuc_In_Cho_Hoc_Sinh_Lop_6A.docx" },
+        { tag: "NGĂN 03 · RUBRIC GV", badge: "green", name: "03_De_Bai.../Ma_Tran_Dap_An_Rubric_Cham_Chi_Tiet_025d.docx", note: "Bản Ma trận, Đáp án & Hướng dẫn chấm chi tiết từng 0,25đ của giáo viên.", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/03_De_Bai_Va_Ma_Tran_Rubric/Ma_Tran_Dap_An_Rubric_Cham_Chi_Tiet_025d.docx" },
+        { tag: "NGĂN 04 · BÀI HS (TỐT)", badge: "gold", name: "04_Bai_Kiem_Tra.../HS01_Le_Thao_Nhi_Bai_Lam.txt", note: "Input bài làm thực tế đạt 8,75đ (dẫn chứng chuẩn, đủ 2 tầng so sánh).", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/04_Bai_Kiem_Tra_Cua_Hoc_Sinh_Input/HS01_Le_Thao_Nhi_Bai_Lam.txt" },
+        { tag: "NGĂN 04 · BÀI HS (ĐẠT)", badge: "gold", name: "04_Bai_Kiem_Tra.../HS02_Nguyen_Minh_Khang_Bai_Lam.txt", note: "Input bài làm thực tế đạt 6,25đ (nhầm 1 hành động, thiếu vế nội dung câu 4).", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/04_Bai_Kiem_Tra_Cua_Hoc_Sinh_Input/HS02_Nguyen_Minh_Khang_Bai_Lam.txt" },
+        { tag: "NGĂN 04 · BÀI HS (YẾU)", badge: "gold", name: "04_Bai_Kiem_Tra.../HS03_Tran_Quoc_Bao_Bai_Lam.txt", note: "Input bài làm thực tế đạt 4,25đ (trả lời theo trí nhớ, bỏ quên dẫn chứng).", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/04_Bai_Kiem_Tra_Cua_Hoc_Sinh_Input/HS03_Tran_Quoc_Bao_Bai_Lam.txt" },
+        { tag: "NGĂN 05 · KẾT QUẢ CHẤM", badge: "", name: "05_Ket_Qua.../Ket_Qua_Cham_Chi_Tiet_3_Bai_Mau_TT22.docx", note: "Biên bản giải trình điểm từng câu & lời phê chuẩn Thông tư 22 cho 3 bài mẫu.", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/05_Ket_Qua_Cham_Va_Bang_Diem_Lop_6A/Ket_Qua_Cham_Chi_Tiet_3_Bai_Mau_TT22.docx" },
+        { tag: "NGĂN 05 · BẢNG ĐIỂM 40 HS", badge: "", name: "05_Ket_Qua.../Bang_Diem_Tong_Hop_40_HS_Lop_6A.csv", note: "Bảng điểm Excel/CSV chi tiết Câu 1→7 của cả 40 HS Lớp 6A (làm Input cho GĐ 06).", rel: "04_Kiem_Tra_45_Phut_DGTX_Lay_Diem/05_Ket_Qua_Cham_Va_Bang_Diem_Lop_6A/Bang_Diem_Tong_Hop_40_HS_Lop_6A.csv" }
+      ],
+      promptTitle: "Prompt mẫu Ngăn 02 (Hỗ trợ đối chiếu Rubric 0,25đ & nháp lời phê TT 22/2021)",
+      promptBody: "Bạn là trợ lý chấm bài cho giáo viên Ngữ văn 6. Dựa vào [NGỮ LIỆU GỐC], [RUBRIC 0,25 ĐIỂM] và [BÀI LÀM MÃ SỐ HSxx]:\n1) Lập bảng đối chiếu Câu 1→7: chỉ rõ ý đúng, ý thiếu (kiểm tra kỹ dẫn chứng và lỗi nhầm hành động sang ngoại hình), gợi ý điểm từng câu.\n2) Cộng điểm theo 3 mức NB / TH / VD.\n3) Nháp lời phê 3–4 câu theo TT 22/2021 gồm đủ: 1 lời khen cụ thể + 1–2 chỗ cần sửa ngay. GV sẽ duyệt điểm cuối cùng."
+    },
+    {
+      code: "05",
+      name: "05_Thi_Dinh_Ki",
+      sub: "Ngữ liệu mới ngoài SGK (CV 3175)",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/05_Thi_Dinh_Ki_Chuyen_Giao_Ngu_Lieu_Moi/",
+      title: "05 · Thi định kì 90 phút — Chuyển giao ma trận sang Ngữ liệu mới ngoài SGK",
+      desc: "Thực hiện nghiêm Công văn 3175/BGDĐT-GDTrH: đề thi cuối kì dùng truyện đồng thoại mới ngoài SGK (nhân vật Kiến Lửa – Rùa Già – Kiến Đen), quy đổi Đọc hiểu 6,0 điểm (nhân hệ số 0,6) + Viết bài văn trải nghiệm 4,0 điểm.",
+      flow: [
+        { k: "1. Input mới", v: "Truyện đồng thoại ngoài SGK (250–350 chữ, cùng ngôi kể thứ nhất)." },
+        { k: "2. Prompt đề 90′", v: "Áp ma trận 40–30–30 hệ số 0,6 (6,0đ Đọc) + kết nối câu Viết (4,0đ)." },
+        { k: "3. Đề & HDC", v: "Đề thi thử Học kì I hoàn chỉnh dùng làm nguồn tham khảo tổ KHXH." },
+        { k: "4. Đối sánh", v: "Đo năng lực đọc hiểu thật sự khi HS không còn dựa vào bài học cũ." }
+      ],
+      files: [
+        { tag: "HƯỚNG DẪN", badge: "blue", name: "01_Huong_Dan_Chon_Ngu_Lieu_Moi_CV3175.md", note: "Tiêu chí chọn ngữ liệu ngoài SGK và công thức quy đổi điểm 6,0 + 4,0.", rel: "05_Thi_Dinh_Ki_Chuyen_Giao_Ngu_Lieu_Moi/01_Huong_Dan_Chon_Ngu_Lieu_Moi_CV3175.md" },
+        { tag: "PROMPT MẪU", badge: "warm", name: "02_Prompt_Mau_Ra_De_Thi_Tu_Ngu_Lieu_Moi.txt", note: "Câu lệnh xây dựng đề thi định kì 90 phút từ văn bản mới.", rel: "05_Thi_Dinh_Ki_Chuyen_Giao_Ngu_Lieu_Moi/02_Prompt_Mau_Ra_De_Thi_Tu_Ngu_Lieu_Moi.txt" },
+        { tag: "INPUT MỚI", badge: "gold", name: "03_Input_Ngu_Lieu_Moi_Ngoai_SGK_Mau.txt", note: "Ngữ liệu truyện đồng thoại mới (Kiến Lửa & em Kiến Đen) để demo.", rel: "05_Thi_Dinh_Ki_Chuyen_Giao_Ngu_Lieu_Moi/03_Input_Ngu_Lieu_Moi_Ngoai_SGK_Mau.txt" },
+        { tag: "ĐỀ THI 90 PHÚT", badge: "green", name: "04_De_Thi_Thu_Cuoi_Ki_I_6dDoc_4dViet.docx", note: "Đề thi thử Học kì I hoàn chỉnh (6 câu Đọc hiểu 6đ + 1 câu Viết 4đ).", rel: "05_Thi_Dinh_Ki_Chuyen_Giao_Ngu_Lieu_Moi/04_De_Thi_Thu_Cuoi_Ki_I_6dDoc_4dViet.docx" }
+      ],
+      promptTitle: "Prompt mẫu Giai đoạn 05 (Thiết kế đề thi 90 phút từ ngữ liệu mới ngoài SGK)",
+      promptBody: "Từ đoạn truyện đồng thoại MỚI ngoài SGK dưới đây, hãy thiết kế đề kiểm tra cuối Học kì I Ngữ văn 6 (90 phút, 10đ) theo TT 22 & CV 3175:\n1) Đọc hiểu (6,0đ): 6 câu tự luận giữ tỉ lệ 40% NB (2,4đ) – 30% TH (1,8đ) – 30% VD (1,8đ), 100% buộc dẫn chứng.\n2) Viết (4,0đ): Kể lại một trải nghiệm giúp em nhận ra bài học ứng xử với bạn bè.\n3) Đáp án & Rubric chi tiết từng 0,25đ."
+    },
+    {
+      code: "06",
+      name: "06_Bao_Cao_Tong_Hop",
+      sub: "Tự sửa lỗi & Báo cáo chất lượng",
+      path: "Lop_6A_NguVan6_BaiHocDuongDoiDauTien/06_Danh_Gia_Tong_Hop_Bao_Cao_Chat_Luong/",
+      title: "06 · Đánh giá tổng hợp — Phiếu tự sửa mực xanh & Báo cáo chất lượng bài giảng",
+      desc: "Điểm kết thúc của cả vòng lặp: lấy chính Bảng điểm CSV 40 học sinh ở thư mục 04 làm Input để phân tích điểm nghẽn hai chiều, tổ chức 15 phút học sinh tự sửa lỗi và xuất Báo cáo đánh giá chất lượng bài giảng nộp Tổ chuyên môn.",
+      flow: [
+        { k: "1. Input tổng hợp", v: "Bảng điểm CSV 40 HS (từ ngăn 05 thư mục 04) + Ghi chú giờ dạy GV." },
+        { k: "2. Prompt báo cáo", v: "Tìm 2 câu mất điểm nhiều nhất, soi nguyên nhân KHBD & tách nhóm HS." },
+        { k: "3. Công cụ trả bài", v: "Phiếu học sinh tự đối chiếu Rubric và viết lại câu sai bằng mực xanh." },
+        { k: "4. Báo cáo cuối", v: "Hồ sơ hoàn chỉnh có số liệu Lớp 6A + Kế hoạch phụ đạo 6 HS <5,0đ." }
+      ],
+      files: [
+        { tag: "HƯỚNG DẪN", badge: "blue", name: "01_Huong_Dan_Tra_Bai_Va_Phan_Hoa_Sau_Cham.md", note: "Kịch bản 15 phút trả bài không đọc điểm suông & lịch phụ đạo chiều thứ Năm.", rel: "06_Danh_Gia_Tong_Hop_Bao_Cao_Chat_Luong/01_Huong_Dan_Tra_Bai_Va_Phan_Hoa_Sau_Cham.md" },
+        { tag: "PROMPT MẪU", badge: "warm", name: "02_Prompt_Mau_Phan_Tich_Diem_Nghen_Bao_Cao.txt", note: "Câu lệnh đọc bảng điểm CSV để xuất phân tích điểm nghẽn & cải tiến KHBD.", rel: "06_Danh_Gia_Tong_Hop_Bao_Cao_Chat_Luong/02_Prompt_Mau_Phan_Tich_Diem_Nghen_Bao_Cao.txt" },
+        { tag: "PHIẾU TRẢ BÀI", badge: "green", name: "03_Phieu_Tu_Sua_Loi_Muc_Xanh_Cho_HS.docx", note: "Phiếu dán kèm bài kiểm tra để HS tích lý do mất điểm và viết cam kết.", rel: "06_Danh_Gia_Tong_Hop_Bao_Cao_Chat_Luong/03_Phieu_Tu_Sua_Loi_Muc_Xanh_Cho_HS.docx" },
+        { tag: "BÁO CÁO CUỐI", badge: "", name: "04_Bao_Cao_Chat_Luong_Bai_Giang_Lop_6A_Hoan_Chinh.docx", note: "Báo cáo tổng kết chất lượng bài giảng Lớp 6A (kèm biểu mẫu trống cho lớp khác).", rel: "06_Danh_Gia_Tong_Hop_Bao_Cao_Chat_Luong/04_Bao_Cao_Chat_Luong_Bai_Giang_Lop_6A_Hoan_Chinh.docx" }
+      ],
+      promptTitle: "Prompt mẫu Giai đoạn 06 (Phân tích bảng điểm CSV & xuất Báo cáo chất lượng bài giảng)",
+      promptBody: "Dưới đây là bảng điểm CSV từng câu (Câu 1→7) của 40 HS Lớp 6A và ghi chú giờ dạy của tôi. Hãy tổng hợp Báo cáo đánh giá chất lượng bài giảng thực chất (không khen sáo rỗng) gồm:\n1) Tỉ lệ % HS đạt >=70% ở NB, TH, VD và xếp loại TT 22/2021.\n2) 02 câu mất điểm nhiều nhất — phân tích nguyên nhân từ phía HS và từ cách phân bổ thời gian của GV.\n3) 03 chỉnh sửa cụ thể vào KHBD cho lớp 6B.\n4) Danh sách nhóm phụ đạo (<5,0đ) và nhóm bồi dưỡng (>=8,0đ)."
+    }
+  ];
+
+  let activeFolder = 4; // Mở mặc định ngăn 04 (Kiểm tra 45 phút - 4 ngăn rõ ràng) để GV thấy ngay cấu trúc trọng tâm
+
+  function renderFolderExplorer() {
+    const tree = $("#ktdgFolderTree");
+    const detail = $("#ktdgFolderDetail");
+    if (!tree || !detail) return;
+
+    tree.innerHTML = FOLDER_MODULES.map((m, i) =>
+      '<button type="button" class="fe-node' + (i === activeFolder ? " on" : "") + '" data-fidx="' + i + '">' +
+        '<span class="fn-code">' + esc(m.code) + '</span>' +
+        '<span class="fn-body"><b>' + esc(m.name) + '</b><small>' + esc(m.sub) + '</small></span>' +
+      '</button>'
+    ).join("");
+
+    const cur = FOLDER_MODULES[activeFolder];
+    detail.innerHTML =
+      '<span class="fd-path">📂 ' + esc(cur.path) + '</span>' +
+      '<h3>' + esc(cur.title) + '</h3>' +
+      '<p class="fd-desc">' + esc(cur.desc) + '</p>' +
+      '<div class="fd-flow">' +
+        cur.flow.map((st) => '<div class="fd-step"><span>' + esc(st.k) + '</span><p>' + esc(st.v) + '</p></div>').join("") +
+      '</div>' +
+      '<b style="font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2)">Các tệp có sẵn trong thư mục này (' + cur.files.length + ' tệp):</b>' +
+      '<div class="fd-files">' +
+        cur.files.map((f) =>
+          '<div class="fd-file">' +
+            '<div class="fd-file-left">' +
+              '<span class="badge ' + f.badge + '">' + esc(f.tag) + '</span>' +
+              '<div><span class="fd-fname">' + esc(f.name) + '</span><span class="fd-fnote">' + esc(f.note) + '</span></div>' +
+            '</div>' +
+            '<a class="btn ghost" style="padding:5px 10px;font-size:12px" href="' + esc(BASE_FOLDER_URL + f.rel) + '" download>Tải tệp</a>' +
+          '</div>'
+        ).join("") +
+      '</div>' +
+      (cur.promptBody
+        ? '<div class="fd-prompt-box">' +
+            '<div class="fd-prompt-head"><b>' + esc(cur.promptTitle) + '</b><button type="button" class="mini" id="copyFolderPromptBtn">Sao chép prompt này</button></div>' +
+            '<pre class="fd-prompt-pre">' + esc(cur.promptBody) + '</pre>' +
+          '</div>'
+        : "");
+
+    const cpBtn = $("#copyFolderPromptBtn");
+    if (cpBtn) cpBtn.addEventListener("click", () => copy(cur.promptBody));
+  }
+
   /* --------------------- RENDER & TƯƠNG TÁC --------------------- */
   let activeStage = 0;
   let activeQFilter = "all";
@@ -727,6 +937,7 @@
     if (!page) return;
 
     renderTimeline();
+    renderFolderExplorer();
     renderPassage();
     renderQuestions();
     renderStudentScripts();
@@ -734,6 +945,13 @@
 
     // Event delegation for timeline tabs & scroll links
     page.addEventListener("click", (e) => {
+      const fNode = e.target.closest(".fe-node");
+      if (fNode) {
+        activeFolder = parseInt(fNode.dataset.fidx, 10) || 0;
+        renderFolderExplorer();
+        return;
+      }
+
       const stBtn = e.target.closest(".ktdg-step-btn");
       if (stBtn) {
         activeStage = parseInt(stBtn.dataset.idx, 10) || 0;

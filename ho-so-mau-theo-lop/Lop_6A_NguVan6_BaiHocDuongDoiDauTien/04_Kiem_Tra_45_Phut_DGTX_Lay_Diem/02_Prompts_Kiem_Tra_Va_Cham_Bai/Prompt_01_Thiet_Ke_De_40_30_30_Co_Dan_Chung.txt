@@ -1,0 +1,18 @@
+=== PROMPT 01: THIẾT KẾ ĐỀ ĐỌC HIỂU 10 ĐIỂM THEO MA TRẬN 40-30-30 ===
+Input cần dán: Văn bản gốc từ tệp `01_Truoc_Khi_Day.../03_Input_Ngu_Lieu_Goc_SGK_De_Men.txt`
+
+--- BẮT ĐẦU SAO CHÉP TỪ ĐÂY ---
+Thiết kế đề đọc hiểu môn Ngữ văn lớp 6 từ văn bản dưới đây theo đúng ma trận:
+- 40% Nhận biết (4,0 điểm)
+- 30% Thông hiểu (3,0 điểm)
+- 30% Vận dụng (3,0 điểm)
+Tổng cộng: 10,0 điểm (thời gian làm bài 45 phút).
+
+Yêu cầu bắt buộc:
+1. Ghi rõ từng câu: Nội dung câu hỏi, Mức độ nhận thức, Điểm số, Đáp án cần đạt, và Hướng dẫn chấm (chia chi tiết đến từng 0,25 điểm).
+2. Tuyệt đối KHÔNG dùng câu hỏi mẹo, không đánh đố vặt.
+3. 100% câu hỏi (kể cả câu Vận dụng) phải buộc học sinh trích dẫn hoặc liên hệ trực tiếp tới chi tiết cụ thể trong văn bản để chống chép văn mẫu.
+
+[VĂN BẢN NGỮ LIỆU]:
+{{Dán ngữ liệu gốc vào đây}}
+--- KẾT THÚC SAO CHÉP ---

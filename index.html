@@ -841,10 +841,11 @@ Hãy tạo 9 câu hỏi đọc hiểu chia đều 3 mức: nhận biết, thông
         </header>
 
         <div class="ktdg-toolbar" aria-label="Tài liệu tải về và công cụ minh họa">
-          <a class="btn primary" href="tai-lieu/de-doc-hieu-ngu-van-6-de-men.docx" download>⬇ Tải Đề đọc hiểu + Rubric (.docx)</a>
-          <a class="btn warm" href="tai-lieu/chuyen-de-ktdg-nang-luc-ngu-van-6.docx" download>⬇ Tải Chuyên đề + Báo cáo mẫu (.docx)</a>
-          <a class="btn" href="game-de-men.html" target="_blank" rel="noopener">🎮 Mở Game đọc hiểu Dế Mèn</a>
-          <button type="button" class="btn ghost" id="ktdgPrintBtn">🖨 Xuất hồ sơ PDF / In A4</button>
+          <a class="btn primary" href="tai-lieu/Ho_So_KTDG_Mau_Lop_6A_Ngu_Van_6.zip" download>📦 Tải trọn bộ Folder Lớp 6A (.zip · 34 tệp)</a>
+          <a class="btn warm" href="tai-lieu/de-doc-hieu-ngu-van-6-de-men.docx" download>⬇ Đề + Rubric lẻ (.docx)</a>
+          <a class="btn" href="tai-lieu/chuyen-de-ktdg-nang-luc-ngu-van-6.docx" download>⬇ Chuyên đề + Báo cáo (.docx)</a>
+          <a class="btn" href="game-de-men.html" target="_blank" rel="noopener">🎮 Game Dế Mèn</a>
+          <button type="button" class="btn ghost" id="ktdgPrintBtn">🖨 Xuất PDF / In A4</button>
         </div>
 
         <div class="ktdg-law-strip" aria-label="Căn cứ pháp lý thực hiện">
@@ -876,6 +877,32 @@ Hãy tạo 9 câu hỏi đọc hiểu chia đều 3 mức: nhận biết, thông
 
           <div class="ktdg-steps" id="ktdgStageTabs" role="tablist" aria-label="6 giai đoạn kiểm tra đánh giá"></div>
           <div id="ktdgStageView" role="tabpanel" aria-live="polite"></div>
+        </section>
+
+        <!-- PHẦN MỚI: CẤU TRÚC FOLDER LƯU THEO LỚP -->
+        <section class="block" id="ktdgFolderBlock">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Cấu trúc lưu trữ thực tế theo từng lớp dạy</p>
+            <h2>Một thư mục mẫu cho cả vòng đời bài học: <em>mở ra là biết đặt tệp ở đâu</em></h2>
+            <p class="sec-sub">Thư mục <code>Lop_6A_NguVan6_BaiHocDuongDoiDauTien/</code> gồm <b>34 tệp hoàn chỉnh</b> chia theo 6 chặng thời gian. Dạy lớp 6B, 6C thầy cô chỉ cần nhân bản thư mục và thay bài làm học sinh. Bấm từng nhánh cây bên trái để xem nội dung chuẩn bị, Input, Prompt mẫu, nơi đặt Đề/Rubric/Bài HS/Kết quả và tải lẻ từng tệp.</p>
+          </div>
+
+          <div class="folder-explorer">
+            <aside class="fe-tree" aria-label="Cây thư mục mẫu theo lớp">
+              <div class="fe-root">
+                <span class="fe-ico">📁</span>
+                <div>
+                  <b>Lop_6A_NguVan6_...</b>
+                  <small>7 phân mục · 34 tệp sẵn dùng</small>
+                </div>
+              </div>
+              <div class="fe-list" id="ktdgFolderTree"></div>
+              <div class="fe-dl-box">
+                <a class="btn primary" style="width:100%" href="tai-lieu/Ho_So_KTDG_Mau_Lop_6A_Ngu_Van_6.zip" download>📦 Tải cả Folder (.zip)</a>
+              </div>
+            </aside>
+            <div class="fe-detail" id="ktdgFolderDetail" aria-live="polite"></div>
+          </div>
         </section>
 
         <!-- PHẦN II: ĐỀ ĐỌC HIỂU 40-30-30 & SOI 3 BÀI LÀM THỰC TẾ -->
