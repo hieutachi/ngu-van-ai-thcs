@@ -291,6 +291,7 @@
     { id: "giao-an", label: "Giáo án mẫu" },
     { id: "prompt", label: "Thư viện prompt" },
     { id: "huong-dan", label: "Hướng dẫn công cụ" },
+    { id: "kiem-tra-danh-gia", label: "Kiểm tra & đánh giá" },
     { id: "hoc-sinh", label: "Góc học sinh" },
     { id: "dao-duc", label: "Đạo đức & an toàn" }
   ];

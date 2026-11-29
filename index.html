@@ -55,13 +55,14 @@
       <a class="nav-item" href="#/giao-an" data-route="giao-an"><span class="num">04</span><span class="t">Giáo án mẫu</span></a>
       <a class="nav-item" href="#/prompt" data-route="prompt"><span class="num">05</span><span class="t">Thư viện prompt</span></a>
       <a class="nav-item" href="#/huong-dan" data-route="huong-dan"><span class="num">06</span><span class="t">Hướng dẫn công cụ</span></a>
-      <a class="nav-item" href="#/hoc-sinh" data-route="hoc-sinh"><span class="num">07</span><span class="t">Góc học sinh</span></a>
-      <a class="nav-item" href="#/dao-duc" data-route="dao-duc"><span class="num">08</span><span class="t">Đạo đức &amp; an toàn</span></a>
+      <a class="nav-item" href="#/kiem-tra-danh-gia" data-route="kiem-tra-danh-gia"><span class="num">07</span><span class="t">Kiểm tra &amp; đánh giá</span></a>
+      <a class="nav-item" href="#/hoc-sinh" data-route="hoc-sinh"><span class="num">08</span><span class="t">Góc học sinh</span></a>
+      <a class="nav-item" href="#/dao-duc" data-route="dao-duc"><span class="num">09</span><span class="t">Đạo đức &amp; an toàn</span></a>
     </nav>
 
     <div class="side-read">
       <span class="k">Tiến độ xem</span>
-      <span class="v" id="readCount">0/7 mục</span>
+      <span class="v" id="readCount">0/9 mục</span>
     </div>
 
     <div class="side-tools">
@@ -81,7 +82,7 @@
       <div class="crumb"><span class="crumb-root">Ngữ văn số</span><span class="sep">/</span><b id="crumbTitle">Mở đầu</b></div>
       <div class="controls">
         <button type="button" class="navbtn" id="prevBtn" aria-label="Mục trước">←</button>
-        <span class="page-count" id="pageCount">1 / 7</span>
+        <span class="page-count" id="pageCount">1 / 9</span>
         <button type="button" class="navbtn" id="nextBtn" aria-label="Mục sau">→</button>
         <button type="button" class="navbtn chip-btn" id="aiChip" title="Kết nối AI thật">AI thật: tắt</button>
       </div>
@@ -97,9 +98,9 @@
             <h1>Dạy Văn trong thời của <em>AI</em>.</h1>
             <p class="lead">AI đọc nhanh, dựng khung, chấm nháp và kiên nhẫn với từng em. Thầy cô giữ phần khó nhất: cảm xúc, giọng văn, và quyền được lớn lên của học sinh. Đây là sáu phòng thí nghiệm để thấy rõ ranh giới ấy.</p>
             <div class="hero-actions">
-              <a class="btn primary" href="#/lab">Mở phòng thí nghiệm <svg class="ico"><use href="#i-arrow"/></svg></a>
-              <a class="btn ghost" href="#/giao-an">Xem giáo án 45 phút</a>
-              <a class="text-link" href="#/lab/score">Thử chấm một bài →</a>
+              <a class="btn primary" href="#/kiem-tra-danh-gia">Chuyên đề Kiểm tra &amp; Đánh giá <svg class="ico"><use href="#i-arrow"/></svg></a>
+              <a class="btn ghost" href="#/lab">Mở 6 phòng lab</a>
+              <a class="text-link" href="game-de-men.html" target="_blank" rel="noopener">Chơi thử Game Dế Mèn (Lớp 6) →</a>
             </div>
             <ul class="hero-stats" aria-label="Thống kê">
               <li><b data-count="6">6</b><span>phòng lab</span></li>
@@ -831,10 +832,221 @@ Hãy tạo 9 câu hỏi đọc hiểu chia đều 3 mức: nhận biết, thông
         </div>
       </section>
 
-      <!-- ================= 07 · HỌC SINH ================= -->
+      <!-- ================= 07 · KIỂM TRA & ĐÁNH GIÁ ================= -->
+      <section class="page" id="page-kiem-tra-danh-gia" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="rule"></span>07 · Chuyên đề Kiểm tra &amp; Đánh giá năng lực học sinh</p>
+          <h1>Đánh giá theo nhiệm vụ &amp; thời gian: <em>từ giờ dạy đến báo cáo thật</em></h1>
+          <p class="lede">Triển khai thực chất Thông tư 22/2021, Công văn 5512 và Công văn 3175 — không sáo rỗng, không dùng câu hỏi mẹo. Minh họa trọn vẹn trên bài học <b>Bài học đường đời đầu tiên</b> (Ngữ văn 6, Lớp 6A – 40 học sinh): từ phiếu đầu giờ, sửa lỗi nóng trên lớp, đề 10 điểm (40–30–30) đến báo cáo chất lượng bài giảng.</p>
+        </header>
+
+        <div class="ktdg-toolbar" aria-label="Tài liệu tải về và công cụ minh họa">
+          <a class="btn primary" href="tai-lieu/de-doc-hieu-ngu-van-6-de-men.docx" download>⬇ Tải Đề đọc hiểu + Rubric (.docx)</a>
+          <a class="btn warm" href="tai-lieu/chuyen-de-ktdg-nang-luc-ngu-van-6.docx" download>⬇ Tải Chuyên đề + Báo cáo mẫu (.docx)</a>
+          <a class="btn" href="game-de-men.html" target="_blank" rel="noopener">🎮 Mở Game đọc hiểu Dế Mèn</a>
+          <button type="button" class="btn ghost" id="ktdgPrintBtn">🖨 Xuất hồ sơ PDF / In A4</button>
+        </div>
+
+        <div class="ktdg-law-strip" aria-label="Căn cứ pháp lý thực hiện">
+          <div class="ktdg-law-card">
+            <b>TT 32/2018/TT-BGDĐT</b>
+            <p>Bám đúng YCCĐ đọc hiểu truyện đồng thoại lớp 6: ngôi kể thứ nhất, chi tiết ngoại hình – hành động, bài học ứng xử.</p>
+          </div>
+          <div class="ktdg-law-card">
+            <b>CV 5512/BGDĐT-GDTrH</b>
+            <p>Mỗi hoạt động trong giờ dạy đều giao rõ nhiệm vụ, sản phẩm cần nộp và tiêu chí kiểm tra tại chỗ.</p>
+          </div>
+          <div class="ktdg-law-card">
+            <b>TT 22/2021/TT-BGDĐT</b>
+            <p>Kết hợp ĐGTX (nhận xét / điểm số) và ĐGĐK; lời phê bắt buộc gọi tên 1 điểm mạnh + 1 việc cần sửa.</p>
+          </div>
+          <div class="ktdg-law-card">
+            <b>CV 3175/BGDĐT-GDTrH</b>
+            <p>100% câu hỏi buộc bám dẫn chứng văn bản, không mẹo mực; đề thi định kì bắt buộc dùng ngữ liệu mới ngoài SGK.</p>
+          </div>
+        </div>
+
+        <!-- PHẦN I: 6 GIAI ĐOẠN THEO NHIỆM VỤ & THỜI GIAN -->
+        <section class="block" id="ktdgTimelineBlock">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Phần I · Quy trình theo nhiệm vụ &amp; tiến trình thời gian</p>
+            <h2>Sáu chặng đánh giá khép kín một vòng đời bài dạy</h2>
+            <p class="sec-sub">Bấm vào từng chặng để xem nhiệm vụ giao cho học sinh, minh chứng thu được tại Lớp 6A (40 em) và quyết định xử lý thực tế của giáo viên.</p>
+          </div>
+
+          <div class="ktdg-steps" id="ktdgStageTabs" role="tablist" aria-label="6 giai đoạn kiểm tra đánh giá"></div>
+          <div id="ktdgStageView" role="tabpanel" aria-live="polite"></div>
+        </section>
+
+        <!-- PHẦN II: ĐỀ ĐỌC HIỂU 40-30-30 & SOI 3 BÀI LÀM THỰC TẾ -->
+        <section class="block" id="ktdgExamBlock">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Phần II · Công cụ kiểm tra chuẩn ma trận 40% – 30% – 30%</p>
+            <h2>Đề đọc hiểu 10 điểm — <em>bấm câu hỏi để soi dẫn chứng trên văn bản</em></h2>
+            <p class="sec-sub">Mọi câu hỏi đều buộc học sinh quay lại văn bản lấy căn cứ. Bấm nút <b>“Soi căn cứ trong văn bản”</b> ở từng câu để thấy ngay vùng ngữ liệu học sinh cần trích dẫn.</p>
+          </div>
+
+          <div id="ktdgPassageWrap" class="ktdg-passage-box" aria-label="Ngữ liệu đọc hiểu">
+            <div id="ktdgPassage"></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div class="chips" id="ktdgQFilters" style="margin-top:0">
+              <button type="button" class="chip on" data-lv="all">Tất cả 7 câu (10,0đ)</button>
+              <button type="button" class="chip" data-lv="nb">Nhận biết · 40% (4,0đ)</button>
+              <button type="button" class="chip" data-lv="th">Thông hiểu · 30% (3,0đ)</button>
+              <button type="button" class="chip" data-lv="vd">Vận dụng · 30% (3,0đ)</button>
+            </div>
+            <span style="font-size:12px;color:var(--muted)">Gợi ý ghép đề 90 phút: nhân hệ số <code>0,6</code> (Đọc hiểu 6,0đ + Viết 4,0đ)</span>
+          </div>
+
+          <div class="ktdg-qlist" id="ktdgQList"></div>
+
+          <!-- ĐỐI CHIẾU 3 BÀI LÀM THỰC TẾ -->
+          <div class="block" style="margin-top:38px">
+            <div class="sec-head">
+              <p class="eyebrow"><span class="rule"></span>Thực hành chấm &amp; viết lời phê theo Thông tư 22</p>
+              <h2>Đối chiếu 3 bài làm thực tế của học sinh Lớp 6A</h2>
+              <p class="sec-sub">Cùng một đề bài và Rubric 0,25đ: xem cách tách điểm dẫn chứng giúp phân hóa chính xác học sinh đọc kỹ văn bản và học sinh trả lời theo cảm tính.</p>
+            </div>
+            <div class="chips" id="ktdgScriptTabs" style="margin-top:0"></div>
+            <div id="ktdgScriptBody"></div>
+          </div>
+        </section>
+
+        <!-- PHẦN III: BÁO CÁO KẾT QUẢ & ĐÁNH GIÁ CHẤT LƯỢNG BÀI GIẢNG -->
+        <section class="block" id="ktdgReportBlock">
+          <div class="sec-head">
+            <p class="eyebrow"><span class="rule"></span>Phần III · Đầu ra cuối quy trình</p>
+            <h2>Báo cáo kết quả &amp; Đánh giá chất lượng bài giảng, quá trình giảng dạy</h2>
+            <p class="sec-sub">Dữ liệu thực tế mẫu của Lớp 6A (40 học sinh). Thầy cô có thể <b>sửa trực tiếp số liệu bên trái</b> theo lớp mình dạy để hệ thống tự tính tỉ lệ đạt chuẩn, cảnh báo điểm nghẽn và xuất biên bản gửi Tổ chuyên môn.</p>
+          </div>
+
+          <div class="rp-grid">
+            <div class="panel" id="ktdgReportInputs">
+              <div class="panel-head">
+                <div><span class="panel-k">Nhập số liệu thực tế lớp dạy</span><h2>Thông số lớp học</h2></div>
+                <button type="button" class="mini" id="rpResetBtn">Khôi phục mẫu 6A</button>
+              </div>
+              <div class="rp-inputs-grid">
+                <div class="field"><label for="rpClass">Lớp</label><input type="text" id="rpClass" value="6A"></div>
+                <div class="field"><label for="rpTotal">Sĩ số HS</label><input type="text" id="rpTotal" value="40" inputmode="numeric"></div>
+                <div class="field"><label for="rpAvg">Điểm TB</label><input type="text" id="rpAvg" value="6,85"></div>
+              </div>
+              <div class="field" style="margin-bottom:10px"><label for="rpTeacher">Giáo viên giảng dạy</label><input type="text" id="rpTeacher" value="Nguyễn Thị Minh Hạnh"></div>
+
+              <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--warm-d);margin:8px 0 6px">Số HS đạt ≥ 70% điểm từng mức độ</p>
+              <div class="rp-inputs-grid">
+                <div class="field"><label for="rpNB">Nhận biết</label><input type="text" id="rpNB" value="35" inputmode="numeric"></div>
+                <div class="field"><label for="rpTH">Thông hiểu</label><input type="text" id="rpTH" value="27" inputmode="numeric"></div>
+                <div class="field"><label for="rpVD">Vận dụng</label><input type="text" id="rpVD" value="25" inputmode="numeric"></div>
+              </div>
+
+              <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--warm-d);margin:8px 0 6px">Phân bố điểm (TT 22/2021)</p>
+              <div class="rp-inputs-grid" style="grid-template-columns:repeat(4,1fr)">
+                <div class="field"><label for="rpTot">Tốt ≥8</label><input type="text" id="rpTot" value="11" inputmode="numeric"></div>
+                <div class="field"><label for="rpKha">Khá</label><input type="text" id="rpKha" value="15" inputmode="numeric"></div>
+                <div class="field"><label for="rpDat">Đạt</label><input type="text" id="rpDat" value="8" inputmode="numeric"></div>
+                <div class="field"><label for="rpCD">Chưa đạt</label><input type="text" id="rpCD" value="6" inputmode="numeric"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div><span class="panel-k">Biểu đồ đối chiếu chuẩn đầu ra</span><h2>Mức độ hoàn thành mục tiêu</h2></div>
+                <span class="badge blue">Tự động cập nhật</span>
+              </div>
+              <div id="ktdgReportBars"></div>
+              <div class="rp-dist-strip" id="ktdgDistSummary"></div>
+              <p class="method" style="margin-top:12px">Vạch đen thẳng đứng trên mỗi thanh là <b>ngưỡng mục tiêu tối thiểu của Tổ chuyên môn</b> (Nhận biết ≥85%, Thông hiểu ≥70%, Vận dụng ≥60%). Mức nào tụt dưới vạch đòi hỏi phải chỉnh lại KHBD.</p>
+            </div>
+          </div>
+
+          <!-- BẢNG PHÂN TÍCH ĐIỂM NGHẼN 2 CHIỀU -->
+          <div style="margin-top:22px">
+            <h3 style="font-size:18px;margin-bottom:10px">1. Phân tích “điểm nghẽn” hai chiều (Từ lỗi bài làm soi ngược lại cách dạy của giáo viên)</h3>
+            <div class="table-wrap">
+              <table class="grid-table">
+                <thead>
+                  <tr>
+                    <th style="width:16%">Câu mất điểm nhiều</th>
+                    <th style="width:27%">Biểu hiện cụ thể trên bài HS Lớp 6A</th>
+                    <th style="width:29%">Nguyên nhân gốc từ bài giảng của GV</th>
+                    <th style="width:28%">Hành động khắc phục ở tiết kế tiếp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Câu 2 · Nhận biết<br><span class="badge warm" style="margin-top:4px">9/40 HS nhầm</span></th>
+                    <td>Chép chi tiết <i>“co cẳng lên, đạp phanh phách”</i> hoặc <i>“đưa hai chân lên vuốt râu”</i> làm ngoại hình.</td>
+                    <td>Ở Hoạt động 2, GV sửa bằng lời nói nhanh mà chưa viết quy tắc loại trừ động từ chỉ hành động lên góc bảng.</td>
+                    <td>Cho 9 HS dùng bút màu gạch riêng danh từ bộ phận cơ thể + tính từ (càng mẫm bóng, vuốt nhọn hoắt) ngay trên đề.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Câu 4 · Thông hiểu<br><span class="badge warm" style="margin-top:4px">13/40 HS hụt ý</span></th>
+                    <td>Chỉ ghi chung chung <i>“làm câu văn sinh động, hấp dẫn hơn”</i>, bỏ quên vế khắc họa cặp răng sắc khỏe của Dế Mèn.</td>
+                    <td>Hoạt động đọc phân vai kéo dài lố 4 phút nên GV lướt nhanh phần hướng dẫn cấu trúc 2 vế khi phân tích phép tu từ.</td>
+                    <td>Cắt gọn đọc mẫu còn 4 phút; đóng khung công thức <b>Nghệ thuật + Nội dung nhân vật</b> vào vở ghi cả lớp.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Câu 6 &amp; 7 · Vận dụng<br><span class="badge gold" style="margin-top:4px">11/40 HS thiếu căn cứ</span></th>
+                    <td>Viết lời khuyên đạo đức chung chung (<i>“Bạn đừng kiêu ngạo nữa”</i>), quên nhắc chuyện quát chị Cào Cào / đá anh Gọng Vó.</td>
+                    <td>GV chưa nhấn mạnh trước giờ làm bài rằng “mỗi câu vận dụng có 0,5đ dành riêng cho dẫn chứng từ văn bản”.</td>
+                    <td>Tập thói quen “30 giây rà soát cuối bài”: tự gạch chân ít nhất 1 chi tiết gốc trong đoạn văn vận dụng trước khi nộp.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BẢNG TỰ ĐÁNH GIÁ CHẤT LƯỢNG BÀI GIẢNG -->
+          <div style="margin-top:26px">
+            <h3 style="font-size:18px;margin-bottom:6px">2. Đánh giá chất lượng bài giảng &amp; quá trình giảng dạy (GV tự soi &amp; Tổ chuyên môn dự giờ)</h3>
+            <p style="font-size:13px;color:var(--ink-2);margin-bottom:10px">Bấm chọn mức đánh giá thực tế ở từng tiêu chí để cập nhật kết luận cải tiến Kế hoạch bài dạy (KHBD):</p>
+            <div class="table-wrap">
+              <table class="grid-table">
+                <thead>
+                  <tr>
+                    <th style="width:26%">Tiêu chí chất lượng bài giảng</th>
+                    <th style="width:19%">Mức đánh giá</th>
+                    <th style="width:28%">Minh chứng thực tế thu thập được</th>
+                    <th style="width:27%">Điều chỉnh cụ thể vào KHBD</th>
+                  </tr>
+                </thead>
+                <tbody id="ktdgEvalBody"></tbody>
+              </table>
+            </div>
+            <p class="principle" id="ktdgEvalVerdict"></p>
+          </div>
+
+          <!-- KẾ HOẠCH HÀNH ĐỘNG & XUẤT BÁO CÁO -->
+          <div class="two-col" style="margin-top:20px">
+            <div class="panel-soft">
+              <h3>3. Kế hoạch phụ đạo &amp; bồi dưỡng sau đánh giá</h3>
+              <ul class="list">
+                <li><b>Nhóm phụ đạo (6 HS &lt; 5,0đ — tiêu biểu: Trần Quốc Bảo):</b> Sinh hoạt 25 phút chiều thứ Năm; chỉ rèn đúng 1 kỹ năng dùng thước gạch chân từ khóa câu hỏi và mở ngoặc kép chép nguyên văn dẫn chứng.</li>
+                <li><b>Nhóm bồi dưỡng (11 HS ≥ 8,0đ — tiêu biểu: Lê Thảo Nhi):</b> Giao nhiệm vụ mở rộng viết đoạn văn 7–10 câu đóng vai anh Gọng Vó kể lại cảm xúc lúc bị Dế Mèn trêu ghẹo.</li>
+                <li><b>Đề xuất Tổ KHXH:</b> Xây dựng ngân hàng 05 đoạn trích truyện đồng thoại ngoài SGK làm nguồn đề thi Học kì I theo đúng Công văn 3175.</li>
+              </ul>
+            </div>
+            <div class="panel-soft" style="display:flex;flex-direction:column;justify-content:space-between">
+              <div>
+                <h3>4. Xuất hồ sơ sinh hoạt chuyên môn</h3>
+                <p style="font-size:13.5px;color:var(--ink-2);line-height:1.62">Toàn bộ nội dung trên đã được biên soạn thành tệp Word chuẩn hành chính (có sẵn cả <b>bản điền mẫu Lớp 6A</b> và <b>biểu mẫu trống</b> để thầy cô photocopy điền tay hoặc sửa trên máy).</p>
+              </div>
+              <div class="cta-row" style="margin-top:14px">
+                <button type="button" class="btn primary" id="rpCopyBtn">Sao chép tóm tắt Báo cáo</button>
+                <a class="btn" href="tai-lieu/chuyen-de-ktdg-nang-luc-ngu-van-6.docx" download>Tải bản Word đầy đủ (.docx)</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 08 · HỌC SINH ================= -->
       <section class="page" id="page-hoc-sinh" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="rule"></span>07 · Góc học sinh</p>
+          <p class="eyebrow"><span class="rule"></span>08 · Góc học sinh</p>
           <h1>Phía học sinh: <em>hỏi, nghĩ, rồi viết</em></h1>
           <p class="lede">Đây là những gì học sinh sẽ nhìn thấy. Không có nút “viết hộ”. Có một gia sư biết hỏi ngược, một bộ thẻ Hán Việt, và một lời mời đọc to.</p>
         </header>
@@ -900,10 +1112,10 @@ Hãy tạo 9 câu hỏi đọc hiểu chia đều 3 mức: nhận biết, thông
         </section>
       </section>
 
-      <!-- ================= 07 · ĐẠO ĐỨC ================= -->
+      <!-- ================= 09 · ĐẠO ĐỨC ================= -->
       <section class="page" id="page-dao-duc" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="rule"></span>08 · Đạo đức &amp; an toàn</p>
+          <p class="eyebrow"><span class="rule"></span>09 · Đạo đức &amp; an toàn</p>
           <h1>Năm nguyên tắc để AI không làm hỏng <em>việc học Văn</em></h1>
           <p class="lede">Không cần biết AI hoạt động thế nào để dạy tốt với nó. Chỉ cần giữ năm nguyên tắc và một thói quen: kiểm chứng trước khi tin.</p>
         </header>
@@ -1023,5 +1235,6 @@ Hãy tạo 9 câu hỏi đọc hiểu chia đều 3 mức: nhận biết, thông
 <script src="js/algo.js"></script>
 <script src="js/app.js"></script>
 <script src="js/labs.js"></script>
+<script src="js/ktdg.js"></script>
 </body>
 </html>

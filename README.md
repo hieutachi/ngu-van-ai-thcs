@@ -50,12 +50,15 @@ Khóa chỉ nằm trong trình duyệt (localStorage nếu chọn “Lưu khóa�
 ## Cấu trúc
 
 ```
-index.html          toàn bộ nội dung tĩnh, 7 trang
+index.html          toàn bộ nội dung tĩnh, 9 chuyên mục (kèm Chuyên đề Kiểm tra & Đánh giá)
+game-de-men.html    game đọc hiểu tương tác Ngữ văn 6 (Bài học đường đời đầu tiên)
 css/style.css       thiết kế giấy ấm, responsive, chế độ lớp học, bản in
 js/data.js          văn bản, dàn ý, phân hoá, prompt, thẻ Hán Việt, kịch bản gia sư
 js/algo.js          thuật toán cục bộ: chấm, soi AI, truy xuất, so khớp giọng đọc
 js/app.js           điều hướng, tiến độ, AI thật, thư viện prompt, gia sư, checklist
 js/labs.js          nối sáu phòng lab
+js/ktdg.js          chuyên đề Kiểm tra & Đánh giá 6 giai đoạn, soi dẫn chứng, chấm mẫu & báo cáo chất lượng
+tai-lieu/           slide PPTX, bài giảng DOCX, đề đọc hiểu Ngữ văn 6 & hồ sơ chuyên đề KTĐG (.docx)
 ```
 
 ## Chỉnh nội dung
